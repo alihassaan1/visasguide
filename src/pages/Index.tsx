@@ -1,8 +1,7 @@
 import { useCountries } from "@/hooks/useSharedData";
-import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import Footer from "@/components/Footer";
-import NewsletterSignup from "@/components/NewsletterSignup";
+import HomeNewsletter from "@/components/HomeNewsletter";
 import SEOHead from "@/components/SEOHead";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import DestinationCarousel from "@/components/DestinationCarousel";
@@ -81,31 +80,36 @@ const Index = () => {
         }}
       />
 
-      <Header />
-
       <main>
         <HeroSection />
         <LatestGuidesSection />
         <DestinationCarousel />
 
-        <AffiliateBannerContainer position="homepage-below-hero" className="container mx-auto px-4 py-6" />
+        <div className="bg-white py-8 empty:hidden">
+          <AffiliateBannerContainer
+            position="homepage-below-hero"
+            showLabel
+            className="mx-auto w-full max-w-[1200px] px-4 md:px-6"
+          />
+        </div>
 
         <HomeVideoSection />
         <HomeAccuracySection />
         <BrowseByCountry />
-
-        <div className="container mx-auto px-4">
-          <div className="py-12">
-            <NewsletterSignup variant="default" />
-          </div>
-        </div>
-
-        <div className="container mx-auto px-4 pb-6">
-          <AffiliateBannerContainer position="horizontal-banner" />
-        </div>
+        <HomeNewsletter />
       </main>
 
-      <Footer beforeFooter={<AffiliateBannerContainer position="homepage-above-footer" className="container mx-auto px-4 py-6" />} />
+      <Footer
+        beforeFooter={
+          <div className="bg-white py-8 empty:hidden">
+            <AffiliateBannerContainer
+              position="homepage-above-footer"
+              showLabel
+              className="mx-auto w-full max-w-[1200px] px-4 md:px-6"
+            />
+          </div>
+        }
+      />
     </div>
   );
 };

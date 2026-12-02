@@ -27,6 +27,8 @@ function ensureProtocol(url: string): string {
 interface AffiliateBannerContainerProps {
   position: BannerPosition;
   className?: string;
+  /** Show a small right-aligned SPONSORED label above the banner. */
+  showLabel?: boolean;
 }
 
 interface AffiliateData {
@@ -98,7 +100,7 @@ function shouldShowBanner(
   return true;
 }
 
-export function AffiliateBannerContainer({ position, className = '' }: AffiliateBannerContainerProps) {
+export function AffiliateBannerContainer({ position, className = '', showLabel = false }: AffiliateBannerContainerProps) {
   const { countryCode, isLoading: locationLoading } = useVisitorLocation();
   const location = useLocation();
   const currentPath = location.pathname;
@@ -193,6 +195,9 @@ export function AffiliateBannerContainer({ position, className = '' }: Affiliate
 
   return (
     <div className={`${containerClass} ${className}`} data-banner-position={position}>
+      {showLabel && (
+        <div className="flex justify-end text-[11px] font-bold tracking-[1px] text-[#8a98b0] mb-1.5">SPONSORED</div>
+      )}
       <div className={isHorizontal ? "w-full flex justify-center" : "w-full"}>
         {banner.html_embed ? (
           <AffiliateScriptBanner

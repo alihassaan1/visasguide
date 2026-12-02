@@ -12,7 +12,8 @@ interface MenuItem {
   children?: MenuItem[];
 }
 
-const Header = () => {
+const Header = ({ variant = "default" }: { variant?: "default" | "dark" }) => {
+  const dark = variant === "dark";
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -60,24 +61,30 @@ const Header = () => {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto px-4">
-        <div className="flex h-16 items-center justify-between gap-4">
+    <header
+      className={
+        dark
+          ? "relative z-50 w-full border-b border-white/[0.12] bg-transparent text-white"
+          : "sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60"
+      }
+    >
+      <div className={dark ? "mx-auto w-full max-w-[1200px] px-4 md:px-6" : "container mx-auto px-4"}>
+        <div className={`flex ${dark ? "h-20" : "h-16"} items-center justify-between gap-4`}>
           {/* Logo */}
           <Link 
             to="/" 
             className="flex items-center gap-2 shrink-0"
             aria-label="Visas.Guide - Home"
           >
-            <Globe className="h-6 w-6 text-primary" />
-            <span className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-              visas<span className="text-primary">.guide</span>
+            <Globe className={dark ? "h-8 w-8 text-white" : "h-6 w-6 text-primary"} />
+            <span className={dark ? "text-2xl sm:text-[30px] font-bold tracking-tight text-white" : "text-xl sm:text-2xl font-bold tracking-tight text-foreground"}>
+              visas<span className={dark ? "text-[#60a5fa]" : "text-primary"}>.guide</span>
             </span>
           </Link>
 
           {/* Navigation - Hidden on mobile */}
-          <nav className="hidden xl:flex items-center justify-center flex-1 min-w-0" ref={dropdownRef}>
-            <div className="flex items-center gap-4 2xl:gap-6">
+          <nav className={`hidden ${dark ? "lg:flex justify-end" : "xl:flex justify-center"} items-center flex-1 min-w-0`} ref={dropdownRef}>
+            <div className={`flex items-center ${dark ? "gap-7" : "gap-4 2xl:gap-6"}`}>
 
               {menuItems.map((item) => {
                 if (item.children && item.children.length > 0) {
@@ -91,7 +98,7 @@ const Header = () => {
                       onFocus={() => setOpenDropdown(item.url)}
                     >
                       <button
-                        className="text-sm font-medium hover:text-primary transition-colors whitespace-nowrap px-1 flex items-center gap-1"
+                        className={`${dark ? "text-[15px] hover:text-teal-300" : "text-sm hover:text-primary"} font-medium transition-colors whitespace-nowrap px-1 flex items-center gap-1`}
                         onClick={() => navigate(item.url)}
                         aria-expanded={isOpen}
                       >
@@ -100,7 +107,7 @@ const Header = () => {
                       </button>
                       {isOpen && (
                         <div className="absolute top-full left-0 pt-2 z-50">
-                          <div className="w-56 bg-background border rounded-lg shadow-lg py-2">
+                          <div className="w-56 bg-background text-foreground border rounded-lg shadow-lg py-2">
                             {item.children.map((child) => (
                               <Link
                                 key={child.url}
@@ -121,7 +128,7 @@ const Header = () => {
                   <Link 
                     key={item.url}
                     to={item.url} 
-                    className="text-sm font-medium hover:text-primary transition-colors whitespace-nowrap px-1"
+                    className={`${dark ? "text-[15px] hover:text-teal-300" : "text-sm hover:text-primary"} font-medium transition-colors whitespace-nowrap px-1`}
                   >
                     {item.label}
                   </Link>
@@ -134,7 +141,12 @@ const Header = () => {
           <div className="flex items-center space-x-2 shrink-0">
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
-                <Button variant="outline" size="icon" className="xl:hidden">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label="Open menu"
+                  className={dark ? "lg:hidden h-11 w-11 rounded-[10px] border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white" : "xl:hidden"}
+                >
                   <Menu className="h-4 w-4" />
                 </Button>
               </SheetTrigger>

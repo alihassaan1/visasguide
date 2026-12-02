@@ -1,83 +1,96 @@
-import { Play, Youtube } from "lucide-react";
 import { useSiteSetting } from "@/hooks/useSharedData";
 
 const FALLBACK_CHANNEL = "https://www.youtube.com/@Visas_Guide";
 
+const PLAY = <path d="M8 5v14l11-7z" />;
+
 const SERIES = [
-  { title: "Rule change alerts", text: "What changed and who is affected." },
-  { title: "Passport Power", text: "Each passport with its map and ranking." },
-  { title: "Country visa rules", text: "One country, one short video." },
-  { title: "How to apply", text: "Steps, documents and fees." },
+  { chip: "RULE CHANGE ALERT", big: "Rule changes", title: "What changed and who is affected", bg: "linear-gradient(135deg,#7a2d26,#0b1b2e)" },
+  { chip: "PASSPORT POWER", big: "Passport power", title: "Where does each passport take you?", bg: "linear-gradient(135deg,#1c3f78,#0b1b2e)" },
+  { chip: "ENTERING", big: "Entering a country", title: "What you need to know before you go", bg: "linear-gradient(135deg,#0b6b6b,#0b1b2e)" },
+  { chip: "MYTH OR FACT", big: "Myth or fact?", title: "Visa rumours, checked against official sources", bg: "linear-gradient(135deg,#5a3a8a,#0b1b2e)" },
 ];
 
 const HomeVideoSection = () => {
   const social = useSiteSetting<{ youtube?: string }>("social_links");
   const channel = social?.youtube?.trim() || FALLBACK_CHANNEL;
   const channelUrl = /^https?:\/\//i.test(channel) ? channel : `https://${channel}`;
+  const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
   return (
-    <section className="py-10 md:py-14 bg-slate-50" aria-label="Videos">
-      <div className="container mx-auto px-4">
-        <div className="rounded-3xl bg-[#0b1b2e] text-white overflow-hidden grid md:grid-cols-2">
+    <section className="bg-[#0b1b2e] text-white py-11 md:py-[72px]" aria-label="Videos">
+      <div className="mx-auto w-full max-w-[1200px] px-4 md:px-6">
+        <div className="flex flex-wrap items-center gap-12">
           <a
             href={channelUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...ext}
             aria-label="Watch visas.guide videos on YouTube"
-            className="relative min-h-[220px] md:min-h-[320px] bg-gradient-to-br from-[#10305a] to-[#1b4a8a] flex items-center justify-center group"
+            className="block flex-[1_1_560px] max-w-[660px] min-w-0"
           >
-            <span className="absolute left-6 top-5 text-sm font-bold tracking-wider text-teal-300">
-              visas<span className="text-white">.guide</span>
-            </span>
-            <span className="absolute left-6 bottom-6 right-6 text-2xl md:text-3xl font-extrabold leading-tight">
-              Which visa do you need?
-            </span>
-            <span className="h-16 w-16 rounded-full bg-white text-blue-600 flex items-center justify-center shadow-xl group-hover:scale-105 transition-transform">
-              <Play className="h-7 w-7 fill-current ml-1" />
-            </span>
+            <div className="relative aspect-video overflow-hidden rounded-[20px] border border-white/15 bg-[radial-gradient(700px_400px_at_80%_0%,#173a66,#0b1b2e)] flex flex-col justify-center px-[18px] md:px-11">
+              <div className="absolute top-[22px] left-7 flex items-center gap-2 text-[22px] font-bold">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5" /><ellipse cx="12" cy="12" rx="4" ry="9.5" /><path d="M2.5 12h19" />
+                </svg>
+                <span>visas<span className="text-[#60a5fa]">.guide</span></span>
+              </div>
+              <div className="text-[22px] md:text-[44px] max-w-[200px] md:max-w-[380px] font-extrabold leading-[1.1] tracking-[-1px]">
+                Which visa do you <span className="text-[#fbbf24]">need?</span>
+              </div>
+              <div className="absolute right-3.5 bottom-3.5 md:right-7 md:bottom-[26px] h-[52px] w-[52px] md:h-[76px] md:w-[76px] rounded-full bg-[#fbbf24] flex items-center justify-center">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="#0b1b2e" aria-hidden="true">{PLAY}</svg>
+              </div>
+            </div>
           </a>
-          <div className="p-6 md:p-10 flex flex-col justify-center">
-            <p className="text-xs font-bold tracking-[0.18em] text-teal-300 uppercase">Watch</p>
-            <h2 className="mt-2 text-2xl md:text-4xl font-extrabold tracking-tight leading-tight">
+
+          <div className="flex flex-[1_1_360px] flex-col gap-[18px] min-w-0">
+            <div className="text-sm font-bold tracking-[2px] text-[#5eead4]">WATCH</div>
+            <h2 className="m-0 text-[26px] md:text-[38px] leading-[1.15] font-extrabold tracking-[-0.8px]">
               Visa rules, explained in a minute
             </h2>
-            <p className="mt-3 text-slate-300 text-base md:text-lg">
-              Short videos on rule changes, passports and how to apply. New explainers when visa rules change.
+            <p className="m-0 text-[17px] leading-[1.6] text-[#c3d0e4]">
+              Follow our short videos on visa rule changes, passports and how to apply.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <a
-                href={`${channelUrl}?sub_confirmation=1`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 transition-colors px-5 py-3 font-extrabold text-amber-950"
+                href={`${channelUrl}${channelUrl.includes("?") ? "&" : "?"}sub_confirmation=1`}
+                {...ext}
+                className="inline-flex items-center gap-2.5 rounded-xl bg-[#fbbf24] hover:bg-[#f5b50f] transition-colors px-[26px] py-[15px] text-base font-extrabold text-[#0b1b2e]"
               >
-                <Youtube className="h-5 w-5" />
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#0b1b2e" aria-hidden="true">{PLAY}</svg>
                 Subscribe on YouTube
               </a>
               <a
                 href={channelUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center rounded-xl border border-white/30 hover:bg-white/10 transition-colors px-5 py-3 font-bold"
+                {...ext}
+                className="rounded-xl border border-white/35 hover:bg-white/10 transition-colors px-6 py-[15px] text-base font-bold"
               >
                 All videos
               </a>
             </div>
+            <div className="text-[13px] text-[#9fb2cc]">New explainers when visa rules change.</div>
           </div>
         </div>
 
-        <h3 className="mt-8 text-lg font-extrabold tracking-tight">Watch by series</h3>
-        <div className="mt-3 grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="mt-14 flex flex-wrap items-end justify-between gap-4">
+          <h3 className="m-0 text-2xl font-extrabold tracking-[-0.4px]">Watch by series</h3>
+          <a href={channelUrl} {...ext} className="text-[15px] font-bold text-[#5eead4] hover:underline">
+            See all series
+          </a>
+        </div>
+        <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-5">
           {SERIES.map((s) => (
-            <a
-              key={s.title}
-              href={channelUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-2xl bg-white border p-4 hover:shadow-md transition-shadow"
-            >
-              <div className="font-bold">{s.title}</div>
-              <div className="mt-1 text-sm text-muted-foreground">{s.text}</div>
+            <a key={s.chip} href={channelUrl} {...ext} className="block">
+              <div
+                className="relative aspect-video overflow-hidden rounded-2xl flex items-center justify-center text-center p-4"
+                style={{ background: s.bg }}
+              >
+                <span className="absolute top-2.5 left-2.5 rounded-full border border-white/30 bg-white/[0.14] px-2.5 py-[3px] text-[11px] font-bold tracking-[.5px] text-white">
+                  {s.chip}
+                </span>
+                <span className="text-[26px] font-extrabold leading-[1.15] tracking-[-0.5px] text-white">{s.big}</span>
+              </div>
+              <div className="mt-3 text-base font-bold leading-[1.35] text-white">{s.title}</div>
             </a>
           ))}
         </div>

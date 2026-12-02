@@ -81,6 +81,9 @@ const DestinationCarousel = () => {
                     alt={`${card.label} travel destination`}
                     className="absolute inset-0 h-full w-full object-cover"
                     loading="lazy"
+                    decoding="async"
+                    width={400}
+                    height={500}
                     onError={(e) => {
                       e.currentTarget.style.display = "none";
                     }}

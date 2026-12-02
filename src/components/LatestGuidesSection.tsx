@@ -1,9 +1,8 @@
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Link } from "@/lib/router-compat";
-import { ArrowRight, Calendar, MapPin, Pin } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 // Import destination images
 const thailandImg = "https://cdn.visas.guide/assets/destinations/thailand.jpg";
@@ -150,10 +149,10 @@ const LatestGuidesSection = () => {
         .eq('is_published', true)
         .eq('is_featured', true)
         .order('featured_at', { ascending: false })
-        .limit(6);
+        .limit(8);
 
       const featuredIds = (featured || []).map((p: any) => p.id);
-      const remaining = 6 - (featured?.length || 0);
+      const remaining = 8 - (featured?.length || 0);
 
       let latest: any[] = [];
       if (remaining > 0) {
@@ -175,22 +174,57 @@ const LatestGuidesSection = () => {
     }
   });
 
+  const scroller = useRef<HTMLDivElement>(null);
+  const [page, setPage] = useState(0);
+  const [pages, setPages] = useState(1);
+
+  const measure = useCallback(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    if (max <= 4) {
+      setPages(1);
+      setPage(0);
+      return;
+    }
+    const count = Math.max(1, Math.ceil(el.scrollWidth / el.clientWidth));
+    setPages(count);
+    setPage(Math.min(count - 1, Math.round((el.scrollLeft / max) * (count - 1))));
+  }, []);
+
+  useEffect(() => {
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [measure, guides]);
+
+  const scrollByPage = (dir: 1 | -1) => {
+    const el = scroller.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.9, behavior: 'smooth' });
+  };
+
+  const goToPage = (i: number) => {
+    const el = scroller.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    el.scrollTo({ left: pages > 1 ? (i / (pages - 1)) * max : 0, behavior: 'smooth' });
+  };
+
   if (isLoading) {
     return (
-      <section className="py-12 bg-muted/30">
+      <section className="py-10 md:py-12 bg-slate-50" aria-label="Latest guides and updates">
         <div className="container mx-auto px-4">
-          <div className="flex justify-between items-center mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold">Latest Visa Guides</h2>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3].map((i) => (
-              <Card key={i} className="animate-pulse">
-                <div className="h-40 bg-muted"></div>
-                <CardContent className="p-4">
-                  <div className="h-4 bg-muted rounded-sm mb-2"></div>
-                  <div className="h-3 bg-muted rounded-sm w-2/3"></div>
-                </CardContent>
-              </Card>
+          <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-6">Latest guides and updates</h2>
+          <div className="flex gap-4 overflow-hidden">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="w-72 shrink-0 rounded-2xl bg-white border animate-pulse">
+                <div className="h-40 bg-muted rounded-t-2xl" />
+                <div className="p-4 space-y-2">
+                  <div className="h-4 bg-muted rounded-sm" />
+                  <div className="h-3 bg-muted rounded-sm w-2/3" />
+                </div>
+              </div>
             ))}
           </div>
         </div>
@@ -200,82 +234,103 @@ const LatestGuidesSection = () => {
 
   if (!guides?.length) return null;
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric'
-    });
-  };
+  const formatDate = (dateString: string) =>
+    new Date(dateString).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
   return (
-    <section className="py-12 bg-muted/30">
+    <section className="py-10 md:py-12 bg-slate-50" aria-label="Latest guides and updates">
       <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold">Latest Visa Guides</h2>
-          <Link 
-            to="/guides" 
-            className="text-primary hover:underline flex items-center gap-1 text-sm font-medium"
-          >
-            View All <ArrowRight className="h-4 w-4" />
-          </Link>
+        <div className="flex items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">Latest guides and updates</h2>
+            <p className="text-muted-foreground mt-1">Rule changes and step by step guides.</p>
+          </div>
+          <div className="flex items-center gap-3 shrink-0">
+            <Link to="/guides" className="hidden sm:inline text-primary hover:underline text-sm font-semibold">
+              View all
+            </Link>
+            <button
+              type="button"
+              onClick={() => scrollByPage(-1)}
+              aria-label="Previous guides"
+              className="h-10 w-10 rounded-full border bg-white hover:bg-muted flex items-center justify-center transition-colors"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByPage(1)}
+              aria-label="Next guides"
+              className="h-10 w-10 rounded-full border bg-white hover:bg-muted flex items-center justify-center transition-colors"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div
+          ref={scroller}
+          onScroll={measure}
+          className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {guides.map((guide) => {
             const image = getGuideImage(guide.title, guide.featured_image_url);
             const flag = getCountryFlag(guide.title);
-            
             return (
-              <Link key={guide.id} to={`/${guide.slug}`}>
-                <Card className="h-full hover:shadow-lg transition-all duration-300 overflow-hidden group rounded-2xl">
-                  <div className="h-44 overflow-hidden relative rounded-xl">
-                    {image ? (
-                      <>
-                        <img 
-                          src={image} 
-                          alt={guide.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          loading="lazy"
-                        />
-                        {/* Gradient overlay for text readability */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                        {/* Subtle flag badge */}
-                        <div className="absolute top-3 left-3 flex items-center gap-2">
-                          <span className="bg-white/90 backdrop-blur-sm rounded-full px-2 py-1 text-sm shadow-xs font-emoji">
-                            {flag}
-                          </span>
-                        </div>
-                      </>
-                    ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-primary/20 to-accent/30 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
-                        <span className="text-5xl font-emoji">{flag}</span>
-                      </div>
-                    )}
-                  </div>
-                  <CardContent className="p-4">
-                    <h3 className="font-semibold text-lg mb-1.5 line-clamp-2 group-hover:text-primary transition-colors">
-                      {guide.title}
-                    </h3>
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
-                      {guide.writer && <span>By {guide.writer.name}</span>}
-                      {guide.writer && <span className="text-muted-foreground/40">•</span>}
-                      <span className="flex items-center gap-1">
-                        <Calendar className="h-3 w-3" />
-                        Updated {formatDate(guide.updated_at)}
-                      </span>
+              <Link
+                key={guide.id}
+                to={`/${guide.slug}`}
+                className="group snap-start shrink-0 w-[78%] sm:w-[46%] lg:w-[31%] xl:w-[23.5%] rounded-2xl bg-white border hover:shadow-lg transition-shadow overflow-hidden flex flex-col"
+              >
+                <div className="h-40 relative overflow-hidden">
+                  {image ? (
+                    <img
+                      src={image}
+                      alt={guide.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-primary/20 to-accent/30 flex items-center justify-center">
+                      <span className="text-5xl font-emoji">{flag}</span>
                     </div>
-                    {guide.excerpt && (
-                      <p className="text-muted-foreground text-sm line-clamp-2">
-                        {guide.excerpt}
-                      </p>
-                    )}
-                  </CardContent>
-                </Card>
+                  )}
+                  <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm rounded-full px-2 py-1 text-sm shadow-xs font-emoji">
+                    {flag}
+                  </span>
+                </div>
+                <div className="p-4 flex flex-col flex-1">
+                  <h3 className="font-bold text-base md:text-lg leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                    {guide.title}
+                  </h3>
+                  {guide.excerpt && (
+                    <p className="text-muted-foreground text-sm line-clamp-2 mt-2">{guide.excerpt}</p>
+                  )}
+                  <div className="mt-auto pt-3 flex items-center justify-between text-xs text-muted-foreground">
+                    <span>Updated {formatDate(guide.updated_at)}</span>
+                    <span className="font-semibold text-primary">Read</span>
+                  </div>
+                </div>
               </Link>
             );
           })}
         </div>
+
+        {pages > 1 && (
+          <div className="mt-4 flex items-center justify-center gap-2" role="tablist" aria-label="Guide pages">
+            {Array.from({ length: pages }).map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                role="tab"
+                aria-selected={i === page}
+                aria-label={`Go to page ${i + 1}`}
+                onClick={() => goToPage(i)}
+                className={`h-2 rounded-full transition-all ${i === page ? 'w-6 bg-primary' : 'w-2 bg-slate-300 hover:bg-slate-400'}`}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

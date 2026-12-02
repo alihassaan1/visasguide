@@ -7,8 +7,9 @@ import SEOHead from "@/components/SEOHead";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import DestinationCarousel from "@/components/DestinationCarousel";
 import LatestGuidesSection from "@/components/LatestGuidesSection";
-import LatestNewsSection from "@/components/LatestNewsSection";
-import BreakingPolicyUpdates from "@/components/BreakingPolicyUpdates";
+import HomeVideoSection from "@/components/HomeVideoSection";
+import HomeAccuracySection from "@/components/HomeAccuracySection";
+import BrowseByCountry from "@/components/BrowseByCountry";
 import OrganizationSchema from "@/components/OrganizationSchema";
 import SiteNavigationSchema from "@/components/SiteNavigationSchema";
 import { CURRENT_YEAR } from "@/lib/constants";
@@ -84,50 +85,23 @@ const Index = () => {
 
       <main>
         <HeroSection />
-        <AffiliateBannerContainer position="homepage-below-hero" className="container mx-auto px-4 py-6" />
+        <LatestGuidesSection />
         <DestinationCarousel />
 
-        <div className="container mx-auto px-4 py-6">
-          <AffiliateBannerContainer position="horizontal-banner" />
-        </div>
+        <AffiliateBannerContainer position="homepage-below-hero" className="container mx-auto px-4 py-6" />
 
-        <LatestGuidesSection />
-
-        {/* Popular Visa Guides — compact chips strip merged into Quick Access flow */}
-        <section className="py-8 bg-background border-y border-border/40">
-          <div className="container mx-auto px-4">
-            <div className="flex flex-wrap items-center gap-2 justify-center">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mr-2">
-                Popular:
-              </span>
-              {[
-                { href: "/processing-times", emoji: "⏱️", label: "Processing Times" },
-                { href: "/passport-index", emoji: "🏆", label: "Passport Rankings" },
-                { href: "/countries/jordan", emoji: "🇯🇴", label: "Jordan" },
-                { href: "/countries/south-korea", emoji: "🇰🇷", label: "South Korea" },
-                { href: "/countries/montenegro", emoji: "🇲🇪", label: "Montenegro" },
-                { href: "/schengen-visa-guide", emoji: "🇪🇺", label: "Schengen Visa" },
-              ].map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-muted/50 hover:bg-primary/10 hover:text-primary rounded-full text-sm transition-colors"
-                >
-                  <span className="font-emoji">{link.emoji}</span>
-                  <span>{link.label}</span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <BreakingPolicyUpdates />
-        <LatestNewsSection />
+        <HomeVideoSection />
+        <HomeAccuracySection />
+        <BrowseByCountry />
 
         <div className="container mx-auto px-4">
           <div className="py-12">
             <NewsletterSignup variant="default" />
           </div>
+        </div>
+
+        <div className="container mx-auto px-4 pb-6">
+          <AffiliateBannerContainer position="horizontal-banner" />
         </div>
       </main>
 

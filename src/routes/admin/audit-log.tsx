@@ -1,6 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import AuditLog from "@/pages/admin/AuditLog";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+// Page removed in the admin cleanup. Old bookmarks land on the dashboard.
 export const Route = createFileRoute("/admin/audit-log")({
-  component: AuditLog,
+  beforeLoad: () => {
+    throw redirect({ to: "/admin/dashboard", replace: true });
+  },
 });

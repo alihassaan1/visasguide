@@ -2,8 +2,6 @@ import { useState, useEffect, useMemo } from "react";
 import { Link, useLocation, useNavigate } from "@/lib/router-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,9 +15,7 @@ import {
   User,
   Settings,
   LogOut,
-  Search,
   ExternalLink,
-  Bell,
   ChevronRight,
 } from "lucide-react";
 import { MobileSidebar } from "./AdminSidebar";
@@ -29,23 +25,17 @@ const SEGMENT_LABELS: Record<string, string> = {
   admin: "Admin",
   dashboard: "Dashboard",
   analytics: "Analytics",
-  seo: "SEO Health",
-  content: "Content",
+  seo: "SEO health",
+  content: "All pages",
+  "manual-editor": "New page",
   authors: "Authors",
-  agent: "Content Agent",
-  marketing: "Marketing",
-  social: "Social Dashboard",
-  posts: "Social Posts",
   newsletter: "Newsletter",
-  monetization: "Ads & Monetization",
-  "ad-performance": "Ad Performance",
-  "banner-debug": "Banner Debug",
+  monetization: "Ads and affiliates",
   users: "Users",
-  freelancers: "Freelancers",
-  data: "Data Manager",
-  "data-import": "Data Import",
-  settings: "Site Settings",
-  "api-settings": "API Keys",
+  "data-import": "Data import",
+  "visa-requirements": "Visa requirements",
+  settings: "Site settings",
+  menu: "Navigation menu",
 };
 
 const labelize = (slug: string) =>
@@ -95,12 +85,12 @@ export function AdminHeader() {
   }, [location.pathname]);
 
   return (
-    <header className="sticky top-0 z-30 border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/75">
-      <div className="flex h-14 items-center gap-3 px-4 sm:px-6">
+    <header className="sticky top-0 z-30 border-b bg-white">
+      <div className="flex h-16 items-center gap-3 px-4 sm:px-6">
         <MobileSidebar />
 
         {/* Breadcrumbs */}
-        <nav aria-label="Breadcrumb" className="hidden min-w-0 flex-1 items-center gap-1 text-sm sm:flex">
+        <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1 text-sm sm:flex">
           {crumbs.map((c, i) => (
             <div key={c.href} className="flex min-w-0 items-center gap-1">
               {i > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60" />}
@@ -123,25 +113,7 @@ export function AdminHeader() {
           {crumbs[crumbs.length - 1]?.label || "Admin"}
         </h1>
 
-        {/* Search (decorative for now) */}
-        <div className="relative hidden lg:block">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            placeholder="Search…"
-            className="h-8 w-56 rounded-md border-border/60 bg-muted/40 pl-8 pr-12 text-[13px] placeholder:text-muted-foreground/70 focus-visible:ring-1"
-          />
-          <kbd className="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 select-none items-center gap-0.5 rounded-sm border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground xl:inline-flex">
-            ⌘K
-          </kbd>
-        </div>
-
-        <Badge
-          variant="outline"
-          className="hidden h-6 gap-1 border-emerald-500/30 bg-emerald-500/10 text-[10px] font-medium uppercase tracking-wider text-emerald-700 dark:text-emerald-400 md:inline-flex"
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-          Live
-        </Badge>
+        <div className="hidden flex-1 lg:block" />
 
         <Button
           variant="ghost"
@@ -153,10 +125,6 @@ export function AdminHeader() {
             View site
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
-        </Button>
-
-        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
-          <Bell className="h-4 w-4" />
         </Button>
 
         <DropdownMenu>

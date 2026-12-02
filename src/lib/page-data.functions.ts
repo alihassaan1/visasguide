@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
+import { fetchMoreRoutes } from "@/lib/route-more";
 import { HOME_DESTINATION_SLUGS, fetchDestinationCounts, type DestinationCounts } from "@/lib/home-destinations";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -124,6 +125,10 @@ export const getVisaRequirementData = createServerFn({ method: "GET" })
             .eq("from_country_id", from.id).eq("to_country_id", to.id).maybeSingle();
           if (r.error) throw r.error;
           out.push([["visa-requirement", from.id, to.id], r.data ?? null]);
+        })(),
+        (async () => {
+          if (!from || !to) return;
+          out.push([["route-more", from.id, to.id], await fetchMoreRoutes(sb, countries, from.id, to.id)]);
         })(),
         (async () => {
           if (!fromSlug || !toSlug) return;

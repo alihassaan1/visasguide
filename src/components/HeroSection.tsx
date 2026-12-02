@@ -98,7 +98,7 @@ const HeroSection = () => {
             </div>
             <div className="flex items-center gap-2 bg-white/95 rounded-full px-4 py-2 shadow-xs">
               <Route className="h-4 w-4 text-teal-600" />
-              <span className="font-semibold text-foreground">40,000+ Visa Routes</span>
+              <span className="font-semibold text-foreground">38,000+ Visa Routes</span>
             </div>
             <div className="flex items-center gap-2 bg-white/95 rounded-full px-4 py-2 shadow-xs">
               <Shield className="h-4 w-4 text-cyan-600" />

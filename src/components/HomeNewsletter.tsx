@@ -58,7 +58,7 @@ const HomeNewsletter = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email address"
-              className="h-[52px] flex-[1_1_220px] min-w-0 rounded-xl border-0 px-4 text-base text-[#0f1f3d] outline-none focus:ring-2 focus:ring-[#fbbf24]"
+              className="h-[52px] flex-[1_1_220px] min-w-0 rounded-xl border-0 bg-white px-4 text-base text-[#0f1f3d] placeholder:text-[#8a98b0] shadow-[0_2px_10px_rgba(0,0,0,.15)] outline-none focus:ring-2 focus:ring-[#fbbf24]"
             />
             <button
               type="submit"

@@ -40,11 +40,11 @@ const SeoLinksSection = () => {
   ];
 
   return (
-    <section className="bg-[#e8eaed] border-t border-[#d1d5db]">
-      <div className="container mx-auto px-4 py-12">
+    <section className="bg-[#f4f8ff] border-t border-[#e1e8f3]">
+      <div className="mx-auto w-full max-w-[1200px] px-4 md:px-6 py-12">
         <div className="flex items-center gap-2 mb-6">
-          <Globe2 className="h-4 w-4 text-gray-400" />
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+          <Globe2 className="h-4 w-4 text-[#8a98b0]" />
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-[#5b6b85]">
             Browse visa requirements by country
           </h2>
         </div>
@@ -52,13 +52,13 @@ const SeoLinksSection = () => {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-8">
           {REGION_ORDER.filter((r) => grouped[r]?.length).map((region) => (
             <div key={region}>
-              <h3 className="text-sm font-semibold text-gray-900 mb-3">{region}</h3>
+              <h3 className="text-sm font-bold text-[#0f1f3d] mb-3">{region}</h3>
               <ul className="space-y-1.5">
                 {grouped[region].map((c) => (
                   <li key={c.slug}>
                     <Link
                       to={`/countries/${c.slug}`}
-                      className="text-xs text-gray-900 hover:text-blue-500 transition-colors"
+                      className="text-[13px] text-[#4a5a75] hover:text-[#1458ff] transition-colors"
                     >
                       {c.name} Visa Requirements
                     </Link>
@@ -69,8 +69,8 @@ const SeoLinksSection = () => {
           ))}
         </div>
 
-        <div className="mt-10 pt-6 border-t border-[#e8eaed]">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-3">
+        <div className="mt-10 pt-6 border-t border-[#e1e8f3]">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5b6b85] mb-3">
             Visa types & tools
           </h3>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
@@ -78,7 +78,7 @@ const SeoLinksSection = () => {
               <Link
                 key={l.url}
                 to={l.url}
-                className="text-xs text-gray-900 hover:text-blue-500 transition-colors"
+                className="text-[13px] text-[#4a5a75] hover:text-[#1458ff] transition-colors"
               >
                 {l.label}
               </Link>

@@ -3,24 +3,10 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useCountries } from "@/hooks/useSharedData";
 import { Link } from "@/lib/router-compat";
+import { getCountryHeroImage } from "@/lib/country-hero-images";
 
-// Header gradients from the design, picked per guide so the same guide always gets the same colours.
-const GRADIENTS = [
-  ["#d98a2b", "#5a2a1a"],
-  ["#b23a3a", "#2a1a2a"],
-  ["#2e5fa8", "#12304f"],
-  ["#1c3f78", "#0b1b2e"],
-  ["#a83a4b", "#2a1a3a"],
-  ["#d97a3a", "#7a2a2a"],
-  ["#2f8a5a", "#12304f"],
-  ["#5a3a8a", "#0b1b2e"],
-];
-
-const hash = (s: string) => {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-  return h;
-};
+const cardPhoto = (url: string) =>
+  url.includes("images.unsplash.com") ? url.replace(/w=\d+&h=\d+/, "w=600&h=300").replace(/w=1200(?!&h)/, "w=600") : url;
 
 const formatDate = (iso: string) => {
   const d = new Date(iso);
@@ -62,16 +48,26 @@ const LatestGuidesSection = () => {
     },
   });
 
-  // Country code chip: the longest country name found in the title.
-  const codeFor = (title: string): string | null => {
+  // The longest country name found in the title (used for the code chip and the photo).
+  const countryFor = (title: string) => {
     const t = title.toLowerCase();
-    if (/\b(etias|schengen)\b/.test(t)) return "EU";
-    let best: { code: string; len: number } | null = null;
+    let best: { code: string; slug: string; len: number } | null = null;
     for (const c of countries) {
       const n = c.name.toLowerCase();
-      if (c.code && t.includes(n) && (!best || n.length > best.len)) best = { code: c.code, len: n.length };
+      if (c.code && t.includes(n) && (!best || n.length > best.len)) best = { code: c.code, slug: c.slug, len: n.length };
     }
-    return best?.code ?? null;
+    return best;
+  };
+  const codeFor = (title: string): string | null => {
+    if (/\b(etias|schengen)\b/.test(title.toLowerCase())) return "EU";
+    return countryFor(title)?.code ?? null;
+  };
+  // Photo: the post's own image if it has a usable one, otherwise the photo of the country in the title.
+  const photoFor = (guide: { title: string; featured_image_url?: string | null }): string => {
+    const own = guide.featured_image_url;
+    if (own && /^(https:\/\/|\/)/.test(own)) return cardPhoto(own);
+    const slug = /\b(etias|schengen)\b/i.test(guide.title) ? "france" : countryFor(guide.title)?.slug ?? "";
+    return cardPhoto(getCountryHeroImage(slug));
   };
 
   const scroller = useRef<HTMLDivElement>(null);
@@ -179,7 +175,7 @@ const LatestGuidesSection = () => {
           className="mt-7 -mx-1 flex gap-5 overflow-x-auto snap-x snap-mandatory px-1 pt-1 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {guides.map((guide) => {
-            const [c1, c2] = GRADIENTS[hash(guide.slug || guide.title) % GRADIENTS.length];
+            const photo = photoFor(guide);
             const isUpdate = /update/i.test(guide.title);
             const code = codeFor(guide.title);
             return (
@@ -188,7 +184,17 @@ const LatestGuidesSection = () => {
                 to={`/${guide.slug}`}
                 className="snap-start block flex-[0_0_300px] rounded-[20px] overflow-hidden bg-white border border-[#e1e8f3] shadow-[0_6px_18px_rgba(15,31,61,.06)] hover:shadow-[0_10px_26px_rgba(15,31,61,.12)] transition-shadow"
               >
-                <div className="relative h-[150px]" style={{ background: `linear-gradient(135deg,${c1},${c2})` }}>
+                <div className="relative h-[150px] bg-[#e1e8f3]">
+                  <img
+                    src={photo}
+                    alt=""
+                    width={300}
+                    height={150}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover"
+                    onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+                  />
                   <span
                     className={`absolute top-3.5 left-3.5 rounded-full px-3 py-1 text-xs font-bold text-[#0b1b2e] ${
                       isUpdate ? "bg-[#fbbf24]" : "bg-white"

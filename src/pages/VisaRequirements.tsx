@@ -1,18 +1,16 @@
 import { visaPairMeta } from "@/lib/public-seo";
 import { useCountries } from "@/hooks/useSharedData";
 import { useParams, Link } from "@/lib/router-compat";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
-import { Loader2 } from "lucide-react";
 import { stripEmbeddedSchemas } from "@/lib/contentFormatter";
 import { fetchMoreRoutes } from "@/lib/route-more";
 import FAQSchema from "@/components/FAQSchema";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useState, useEffect } from "react";
-import { useToast } from "@/hooks/use-toast";
+import { useEffect } from "react";
 import AuthorBio from "@/components/AuthorBio";
 import ArticleSchema from "@/components/ArticleSchema";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
@@ -47,10 +45,6 @@ const RouteLink = ({ to, label }: { to: string; label: string }) => (
 
 const VisaRequirements = () => {
   const { slug } = useParams<{ slug: string }>();
-  const { toast } = useToast();
-  const queryClient = useQueryClient();
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [generatedContent, setGeneratedContent] = useState<string | null>(null);
 
   // Normalize: strip the redundant trailing "-visa-requirements" so the canonical URL
   // is always /visa-requirements/{from}-to-{to}. Redirect duplicates to consolidate SEO.
@@ -137,43 +131,6 @@ const VisaRequirements = () => {
     enabled: !!fromSlug && !!toSlug && !visaRequirement
   });
 
-  // Auto-generate content when no data exists
-  useEffect(() => {
-    const generateContent = async () => {
-      if (visaRequirement || contentPage || isGenerating || generatedContent) return;
-      if (isLoading || contentLoading) return;
-      if (!fromCountry || !toCountry) return;
-
-      setIsGenerating(true);
-      
-      try {
-        const { data, error } = await supabase.functions.invoke('generate-visa-content', {
-          body: { fromSlug, toSlug }
-        });
-
-        if (error) throw error;
-
-        if (data?.success && data?.content) {
-          setGeneratedContent(data.content);
-          queryClient.invalidateQueries({ queryKey: ['visa-content-page', fromSlug, toSlug] });
-          
-          if (!data.cached) {
-            toast({
-              title: "Content Generated",
-              description: "Visa information has been generated for this route."
-            });
-          }
-        }
-      } catch (error: any) {
-        console.error('Error generating visa content:', error);
-      } finally {
-        setIsGenerating(false);
-      }
-    };
-
-    generateContent();
-  }, [visaRequirement, contentPage, isLoading, contentLoading, fromCountry, toCountry, fromSlug, toSlug, isGenerating, generatedContent, queryClient, toast]);
-
   if (isLoading || contentLoading || !fromCountry || !toCountry) {
     return (
       <div className="min-h-screen bg-background">
@@ -189,7 +146,7 @@ const VisaRequirements = () => {
   }
 
   const { title: pageTitle, description: metaDescription } = visaPairMeta(fromCountry.name, toCountry.name, visaRequirement);
-  const displayContent = generatedContent || contentPage?.content;
+  const displayContent = contentPage?.content;
 
   const F = fromCountry.name;
   const T = toCountry.name;
@@ -389,14 +346,6 @@ const VisaRequirements = () => {
                 <div className={prose} dangerouslySetInnerHTML={{ __html: stripEmbeddedSchemas(displayContent) }} />
               </div>
             </>
-          ) : isGenerating ? (
-            <div className="flex flex-col items-center py-10 text-center">
-              <Loader2 className="mb-4 h-10 w-10 animate-spin text-[#1458ff]" />
-              <h2 className="m-0 text-xl font-bold">Generating visa information</h2>
-              <p className="mt-2 max-w-md text-[#4a5a75]">
-                We are gathering detailed information for {F} citizens travelling to {T}.
-              </p>
-            </div>
           ) : null}
 
           <div className="mt-8 flex flex-wrap items-center gap-4">

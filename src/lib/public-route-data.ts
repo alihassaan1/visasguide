@@ -28,8 +28,7 @@ export async function loadPublicDetail(qc: QueryClient, kind: string, slug: stri
     const [fromSlug, toSlug] = slug.split("-to-");
     const from = countries.find(c => c.slug === fromSlug);
     const to = countries.find(c => c.slug === toSlug);
-    // Valid country pairs render even without stored data: VisaRequirements
-    // generates the guide on demand via the generate-visa-content function.
+    // Valid country pairs render even without stored data; the page then says no rule is stored yet.
     if (!from || !to) throw notFound();
     const requirement = row(["visa-requirement", from.id, to.id]);
     const content = row(["visa-content-page", fromSlug, toSlug]);

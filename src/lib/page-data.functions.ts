@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
+import { HOME_DESTINATION_SLUGS } from "@/lib/home-destinations";
 import type { Database } from "@/integrations/supabase/types";
 
 /**
@@ -248,20 +249,41 @@ export const getPublicListingData = createServerFn({ method: "GET" })
     }
     if (data.kind === "home") {
       await Promise.all([
-        add(["latest-news-home"], sb.from("news_articles").select("id,title,slug,excerpt,featured_image_url,published_at,categories,writer:authors(name,slug)").not("published_at", "is", null).eq("status", "published").order("published_at", { ascending: false }).limit(4)),
         (async () => {
       const fields = "id,title,slug,excerpt,featured_image_url,updated_at,view_count,is_featured,writer:authors(name,slug,avatar_url)";
-      const featured = await sb.from("content_pages").select(fields).eq("is_published", true).eq("is_featured", true).order("featured_at", { ascending: false }).limit(6);
+      const featured = await sb.from("content_pages").select(fields).eq("is_published", true).eq("is_featured", true).order("featured_at", { ascending: false }).limit(8);
       if (featured.error) throw featured.error;
       const rows = featured.data || [];
-      if (rows.length < 6) {
-        let q = sb.from("content_pages").select(fields).eq("is_published", true).order("updated_at", { ascending: false }).limit(6 - rows.length);
+      if (rows.length < 8) {
+        let q = sb.from("content_pages").select(fields).eq("is_published", true).order("updated_at", { ascending: false }).limit(8 - rows.length);
         if (rows.length) q = q.not("id", "in", `(${rows.map(r => r.id).join(",")})`);
         const latest = await q;
         if (latest.error) throw latest.error;
         rows.push(...(latest.data || []));
       }
       out.push([["latest-guides-home"], rows]);
+        })(),
+        (async () => {
+          // Inbound visa-free counts for the home page destination cards (head-only count queries).
+          const slugs = HOME_DESTINATION_SLUGS;
+          const ids = await sb.from("countries").select("id,slug").in("slug", slugs as unknown as string[]);
+          if (ids.error) throw ids.error;
+          const counts: Record<string, number> = {};
+          await Promise.all((ids.data || []).map(async (c) => {
+            const r = await sb.from("visa_requirements").select("id", { count: "exact", head: true }).eq("to_country_id", c.id).eq("requirement_type", "visa_free");
+            if (!r.error && typeof r.count === "number") counts[c.slug] = r.count;
+          }));
+          out.push([["home-destination-counts"], counts]);
+        })(),
+        (async () => {
+          // Example route shown in the home hero (United States to Thailand), so the first paint has a real answer.
+          const ids = await sb.from("countries").select("id,code").in("code", ["US", "TH"]);
+          if (ids.error) return;
+          const fromId = ids.data?.find((c) => c.code === "US")?.id;
+          const toId = ids.data?.find((c) => c.code === "TH")?.id;
+          if (!fromId || !toId) return;
+          const r = await sb.from("visa_requirements").select("requirement_type, max_stay_days, last_updated").eq("from_country_id", fromId).eq("to_country_id", toId).maybeSingle();
+          if (!r.error) out.push([["home-live-check", fromId, toId], r.data]);
         })(),
       ]);
     }

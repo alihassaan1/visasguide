@@ -40,7 +40,7 @@ const Header = () => {
     if (!siteSettings) return [];
     return [
       { label: "Countries", url: "/countries", order: 0 },
-      { label: "Visa Search", url: "/visa-search", order: 1 },
+      { label: "Visa Checker", url: "/visa-search", order: 1 },
       etiasItem,
       { label: "Guides", url: "/guides", order: 3 },
       { label: "Blog", url: "/blog", order: 4 },
@@ -88,6 +88,7 @@ const Header = () => {
                       className="relative"
                       onMouseEnter={() => setOpenDropdown(item.url)}
                       onMouseLeave={() => setOpenDropdown(null)}
+                      onFocus={() => setOpenDropdown(item.url)}
                     >
                       <button
                         className="text-sm font-medium hover:text-primary transition-colors whitespace-nowrap px-1 flex items-center gap-1"
@@ -98,17 +99,19 @@ const Header = () => {
                         <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                       </button>
                       {isOpen && (
-                        <div className="absolute top-full left-0 mt-1 w-56 bg-background border rounded-lg shadow-lg z-50 py-2">
-                          {item.children.map((child) => (
-                            <Link
-                              key={child.url}
-                              to={child.url}
-                              className="block px-4 py-2 text-sm hover:bg-muted hover:text-primary transition-colors"
-                              onClick={() => setOpenDropdown(null)}
-                            >
-                              {child.label}
-                            </Link>
-                          ))}
+                        <div className="absolute top-full left-0 pt-2 z-50">
+                          <div className="w-56 bg-background border rounded-lg shadow-lg py-2">
+                            {item.children.map((child) => (
+                              <Link
+                                key={child.url}
+                                to={child.url}
+                                className="block px-4 py-2 text-sm hover:bg-muted hover:text-primary transition-colors"
+                                onClick={() => setOpenDropdown(null)}
+                              >
+                                {child.label}
+                              </Link>
+                            ))}
+                          </div>
                         </div>
                       )}
                     </div>

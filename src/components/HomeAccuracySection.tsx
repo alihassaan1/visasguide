@@ -4,7 +4,7 @@ const POINTS = [
   {
     n: "1",
     title: "Official sources first",
-    text: "We compare rules with ministry and embassy pages and link the source where we can.",
+    text: "We check ministry and embassy pages and link the source where we can.",
   },
   {
     n: "2",
@@ -19,23 +19,23 @@ const POINTS = [
 ];
 
 const HomeAccuracySection = () => (
-  <section className="py-10 md:py-14 bg-background" aria-label="How we keep this accurate">
-    <div className="container mx-auto px-4">
-      <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">How we keep this accurate</h2>
-      <div className="mt-6 grid md:grid-cols-3 gap-4">
+  <section className="bg-white py-11 md:py-[72px]" aria-label="How we keep this accurate">
+    <div className="mx-auto w-full max-w-[1200px] px-4 md:px-6">
+      <h2 className="m-0 text-center text-[26px] md:text-[34px] leading-[1.15] font-extrabold tracking-[-0.8px]">
+        How we keep this accurate
+      </h2>
+      <div className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-5">
         {POINTS.map((p) => (
-          <div key={p.n} className="rounded-2xl border bg-slate-50 p-6">
-            <div className="h-9 w-9 rounded-full bg-blue-600 text-white font-extrabold flex items-center justify-center">
-              {p.n}
-            </div>
-            <h3 className="mt-3 text-lg font-bold">{p.title}</h3>
-            <p className="mt-1 text-muted-foreground">{p.text}</p>
+          <div key={p.n} className="rounded-[18px] bg-[#f4f8ff] p-7">
+            <div className="text-[30px] font-extrabold text-[#1458ff]">{p.n}</div>
+            <h3 className="my-2 text-xl font-bold">{p.title}</h3>
+            <p className="m-0 text-[15px] leading-[1.6] text-[#4a5a75]">{p.text}</p>
           </div>
         ))}
       </div>
-      <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold">
-        <Link to="/editorial-policy" className="text-primary hover:underline">Read our editorial policy</Link>
-        <Link to="/contact" className="text-primary hover:underline">Report a mistake</Link>
+      <div className="mt-6 flex flex-wrap justify-center gap-6 text-[15px] font-bold text-[#1458ff]">
+        <Link to="/editorial-policy" className="hover:underline">Read our editorial policy</Link>
+        <Link to="/contact" className="hover:underline">Report a mistake</Link>
       </div>
     </div>
   </section>

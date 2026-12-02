@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
-import { HOME_DESTINATION_SLUGS } from "@/lib/home-destinations";
+import { HOME_DESTINATION_SLUGS, fetchDestinationCounts, type DestinationCounts } from "@/lib/home-destinations";
 import type { Database } from "@/integrations/supabase/types";
 
 /**
@@ -268,10 +268,10 @@ export const getPublicListingData = createServerFn({ method: "GET" })
           const slugs = HOME_DESTINATION_SLUGS;
           const ids = await sb.from("countries").select("id,slug").in("slug", slugs as unknown as string[]);
           if (ids.error) throw ids.error;
-          const counts: Record<string, number> = {};
+          const counts: Record<string, DestinationCounts> = {};
           await Promise.all((ids.data || []).map(async (c) => {
-            const r = await sb.from("visa_requirements").select("id", { count: "exact", head: true }).eq("to_country_id", c.id).eq("requirement_type", "visa_free");
-            if (!r.error && typeof r.count === "number") counts[c.slug] = r.count;
+            const r = await fetchDestinationCounts(sb, c.id);
+            if (r) counts[c.slug] = r;
           }));
           out.push([["home-destination-counts"], counts]);
         })(),

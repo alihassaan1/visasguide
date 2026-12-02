@@ -3,6 +3,7 @@ import { Link } from "@/lib/router-compat";
 import { useCountries } from "@/hooks/useSharedData";
 
 const CONTINENT_ORDER = ["Europe", "Asia", "Africa", "North America", "South America", "Oceania"];
+const SHOWN = 11;
 
 const BrowseByCountry = () => {
   const { data: countries = [] } = useCountries();
@@ -15,6 +16,7 @@ const BrowseByCountry = () => {
       if (!map.has(key)) map.set(key, []);
       map.get(key)!.push(c);
     }
+    for (const list of map.values()) list.sort((a, b) => a.name.localeCompare(b.name));
     return map;
   }, [countries]);
 
@@ -24,11 +26,15 @@ const BrowseByCountry = () => {
 
   if (!countries.length) return null;
 
+  const tile = "rounded-xl px-4 py-3.5 text-[15px] font-semibold";
+
   return (
-    <section className="py-10 md:py-14 bg-slate-50" aria-label="Browse by country">
-      <div className="container mx-auto px-4">
-        <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">Browse by country</h2>
-        <div className="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Continents">
+    <section className="bg-[#f4f8ff] py-11 md:py-[72px]" aria-label="Browse by country">
+      <div className="mx-auto w-full max-w-[1200px] px-4 md:px-6">
+        <h2 className="m-0 text-[26px] md:text-[34px] leading-[1.15] font-extrabold tracking-[-0.8px]">
+          Browse by country
+        </h2>
+        <div className="mt-[22px] flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Continents">
           {tabs.map((t) => (
             <button
               key={t}
@@ -36,29 +42,30 @@ const BrowseByCountry = () => {
               role="tab"
               aria-selected={t === current}
               onClick={() => setActive(t)}
-              className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${
-                t === current ? "bg-blue-600 text-white" : "bg-white border hover:bg-muted"
+              className={`rounded-full px-[18px] py-2.5 text-sm transition-colors ${
+                t === current
+                  ? "bg-[#0f1f3d] text-white font-bold"
+                  : "bg-white border border-[#d6deec] font-semibold text-[#0f1f3d] hover:bg-slate-50"
               }`}
             >
-              {t} <span className="opacity-70 font-semibold">{byContinent.get(t)?.length}</span>
+              {t}
             </button>
           ))}
         </div>
-        <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
-          {list.map((c) => (
+        <div className="mt-[22px] grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3">
+          {list.slice(0, SHOWN).map((c) => (
             <Link
               key={c.id}
               to={`/countries/${c.slug}`}
-              className="flex items-center gap-2 rounded-xl bg-white border px-3 py-3 text-sm font-semibold hover:shadow-sm hover:text-primary transition-colors"
+              className={`${tile} bg-white border border-[#e1e8f3] hover:border-[#1458ff] hover:text-[#1458ff] transition-colors truncate`}
             >
-              <span className="font-emoji">{c.flag_emoji}</span>
-              <span className="truncate">{c.name}</span>
+              {c.name}
             </Link>
           ))}
+          <Link to="/countries" className={`${tile} bg-[#eef3fc] font-bold text-[#1458ff] hover:bg-[#e3ebfa]`}>
+            View all {current} ({list.length})
+          </Link>
         </div>
-        <Link to="/countries" className="inline-block mt-5 text-primary font-semibold text-sm hover:underline">
-          See all {countries.length} countries
-        </Link>
       </div>
     </section>
   );

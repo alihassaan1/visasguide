@@ -1,59 +1,45 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@/lib/router-compat";
-import { ArrowRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useCountries } from "@/hooks/useSharedData";
-import { HOME_DESTINATION_SLUGS } from "@/lib/home-destinations";
+import { HOME_DESTINATION_SLUGS, fetchDestinationCounts, type DestinationCounts } from "@/lib/home-destinations";
 
-// Destination photos
-const uaeImg = "https://cdn.visas.guide/assets/destinations/uae.jpg";
-const thailandImg = "https://cdn.visas.guide/assets/destinations/thailand.jpg";
-const indonesiaImg = "https://cdn.visas.guide/assets/destinations/indonesia.jpg";
-const malaysiaImg = "https://cdn.visas.guide/assets/destinations/malaysia.jpg";
-const singaporeImg = "https://cdn.visas.guide/assets/destinations/singapore.jpg";
-const franceImg = "https://cdn.visas.guide/assets/destinations/france.jpg";
-const japanImg = "https://cdn.visas.guide/assets/destinations/japan.jpg";
+type Card = {
+  slug: (typeof HOME_DESTINATION_SLUGS)[number];
+  label: string;
+  code: string;
+  symbol: string;
+  gradient: string;
+  tint: string;
+  symbolHeight: string;
+};
 
-// Top travel destinations ranked by international arrivals/travel volume.
-// Visa-free counts are NOT stored here: they come from the database.
-const topDestinations = [
-  { name: "United Arab Emirates", slug: "united-arab-emirates", image: uaeImg },
-  { name: "Thailand", slug: "thailand", image: thailandImg },
-  { name: "Indonesia", slug: "indonesia", image: indonesiaImg },
-  { name: "Malaysia", slug: "malaysia", image: malaysiaImg },
-  { name: "Singapore", slug: "singapore", image: singaporeImg },
-  { name: "France", slug: "france", image: franceImg },
-  { name: "Japan", slug: "japan", image: japanImg },
-  { name: "Turkey", slug: "turkey", image: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=400&h=500&fit=crop&q=80" },
-  { name: "Italy", slug: "italy", image: "https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=400&h=500&fit=crop&q=80" },
-  { name: "Spain", slug: "spain", image: "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=400&h=500&fit=crop&q=80" },
-  { name: "United Kingdom", slug: "united-kingdom", image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400&h=500&fit=crop&q=80" },
-  { name: "United States", slug: "united-states", image: "https://images.unsplash.com/photo-1485738422979-f5c462d49f74?w=400&h=500&fit=crop&q=80" },
+// Colours and landmark silhouettes from the design. Counts are never stored here: they come from the database.
+const CARDS: Card[] = [
+  { slug: "united-arab-emirates", label: "UAE", code: "AE", symbol: "hd-burj", gradient: "linear-gradient(180deg,#f7c08a 0%,#c4673f 70%,#6b2f2a 100%)", tint: "rgba(60,20,20,.55)", symbolHeight: "84%" },
+  { slug: "thailand", label: "Thailand", code: "TH", symbol: "hd-wat", gradient: "linear-gradient(180deg,#f9d77a 0%,#d98a2b 65%,#7a3b1d 100%)", tint: "rgba(70,30,10,.55)", symbolHeight: "84%" },
+  { slug: "malaysia", label: "Malaysia", code: "MY", symbol: "hd-pet", gradient: "linear-gradient(180deg,#5b8bd8 0%,#22457f 65%,#0b1b2e 100%)", tint: "rgba(8,20,40,.6)", symbolHeight: "84%" },
+  { slug: "singapore", label: "Singapore", code: "SG", symbol: "hd-mbs", gradient: "linear-gradient(180deg,#58c6d6 0%,#1b6f94 65%,#0b2a46 100%)", tint: "rgba(5,25,45,.6)", symbolHeight: "84%" },
+  { slug: "france", label: "France", code: "FR", symbol: "hd-eif", gradient: "linear-gradient(180deg,#f6a56b 0%,#a8506b 60%,#3a2a6b 100%)", tint: "rgba(40,15,50,.55)", symbolHeight: "84%" },
+  { slug: "japan", label: "Japan", code: "JP", symbol: "hd-fuji", gradient: "linear-gradient(180deg,#f2b3c9 0%,#b0638f 60%,#4a2a58 100%)", tint: "rgba(60,25,70,.5)", symbolHeight: "70%" },
 ];
-
-// Default travel image
-const defaultImage = "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&h=500&fit=crop&q=80";
 
 const DestinationCarousel = () => {
   const { data: countries = [] } = useCountries();
 
   // Seeded on the server by the home route loader; falls back to head-only count queries in the browser.
-  const { data: counts = {} } = useQuery<Record<string, number>>({
+  const { data: counts = {} } = useQuery<Record<string, DestinationCounts>>({
     queryKey: ["home-destination-counts"],
     enabled: countries.length > 0,
     staleTime: 6 * 60 * 60 * 1000,
     queryFn: async () => {
-      const out: Record<string, number> = {};
+      const out: Record<string, DestinationCounts> = {};
       await Promise.all(
         HOME_DESTINATION_SLUGS.map(async (slug) => {
           const id = countries.find((c) => c.slug === slug)?.id;
           if (!id) return;
-          const r = await supabase
-            .from("visa_requirements")
-            .select("id", { count: "exact", head: true })
-            .eq("to_country_id", id)
-            .eq("requirement_type", "visa_free");
-          if (!r.error && typeof r.count === "number") out[slug] = r.count;
+          const r = await fetchDestinationCounts(supabase, id);
+          if (r) out[slug] = r;
         }),
       );
       return out;
@@ -61,68 +47,90 @@ const DestinationCarousel = () => {
   });
 
   return (
-    <section className="py-10 md:py-14 bg-background" aria-label="Popular destinations">
-      <div className="container mx-auto px-4">
-        <div className="flex items-end justify-between mb-6">
+    <section className="bg-white pt-11 pb-11 md:pt-[72px] md:pb-16" aria-label="Popular destinations">
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <defs>
+          <symbol id="hd-burj" viewBox="0 0 200 240"><path d="M10 240V190h18v-30h14v80zM158 240v-60h16v-24h16v84zM88 240V150l6-36 4-60 2-44 2 44 4 60 6 36v90z" /></symbol>
+          <symbol id="hd-wat" viewBox="0 0 200 240"><path d="M30 240v-22h140v22zM46 218c0-40 16-62 54-70 38 8 54 30 54 70zM88 150c2-26 6-52 12-90 6 38 10 64 12 90zM98 62l2-34 2 34z" /></symbol>
+          <symbol id="hd-pet" viewBox="0 0 200 240"><path d="M52 240V120l8-34 8-44 8 44 8 34v120zM108 240V120l8-34 8-44 8 44 8 34v120zM84 150h24v10H84z" /></symbol>
+          <symbol id="hd-mbs" viewBox="0 0 200 240"><path d="M44 240 56 96h22l-6 144zM84 240 92 96h22l4 144zM124 240l12-144h22l12 144zM30 92h156l14-12-14-8H30z" /></symbol>
+          <symbol id="hd-eif" viewBox="0 0 200 240"><path d="M60 240 92 96l6-76 2-12 2 12 6 76 32 144h-18l-22-84-22 84zM80 150h40v8H80z" /></symbol>
+          <symbol id="hd-fuji" viewBox="0 0 200 240"><path d="M0 240 78 96h44l78 144z" /><path d="M78 96h44l-8 18-8-6-8 10-8-8-8 10z" fill="#fff" /></symbol>
+        </defs>
+      </svg>
+
+      <div className="mx-auto w-full max-w-[1200px] px-4 md:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground">
+            <h2 className="m-0 text-[26px] md:text-[34px] leading-[1.15] font-extrabold tracking-[-0.8px]">
               Popular destinations
             </h2>
-            <p className="text-muted-foreground mt-1">
-              Most visited countries. Numbers show how many passports can enter visa free.
+            <p className="mt-2 mb-0 text-base md:text-[17px] text-[#4a5a75]">
+              How many nationalities can enter visa free, and how many need a visa.
             </p>
           </div>
-          <Link
-            to="/countries"
-            className="hidden sm:flex items-center text-primary hover:text-primary/80 font-semibold text-sm group"
-          >
-            View all
-            <ArrowRight className="ml-1 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          <Link to="/countries" className="text-[15px] font-bold text-[#1458ff] hover:underline">
+            View all {countries.length || 197} countries
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 md:gap-4">
-          {topDestinations.map((destination, index) => {
-            const n = counts[destination.slug];
+        <div className="mt-[30px] grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-4">
+          {CARDS.map((card) => {
+            const n = counts[card.slug];
+            const total = n ? n.free + n.alt + n.required : 0;
+            const pct = (v: number) => (total ? `${(v / total) * 100}%` : "0%");
             return (
-              <Link key={destination.slug} to={`/countries/${destination.slug}`} className="block group">
-                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300">
-                  <img
-                    src={destination.image}
-                    alt={`${destination.name} travel destination`}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    loading="lazy"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = defaultImage;
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-                  <div className="absolute top-3 left-3">
-                    <span className="bg-white/15 backdrop-blur-md text-white text-[11px] font-medium px-2 py-0.5 rounded-full border border-white/20">
-                      #{index + 1}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-0 left-0 right-0 p-3 md:p-4">
-                    <h3 className="text-white font-bold text-sm md:text-lg leading-tight mb-1">
-                      {destination.name}
-                    </h3>
-                    <p className="text-white/85 text-[11px] md:text-xs">
-                      {typeof n === "number" ? `${n} passports visa free` : "See entry rules"}
-                    </p>
-                  </div>
+              <Link
+                key={card.slug}
+                to={`/countries/${card.slug}`}
+                className="block rounded-[22px] overflow-hidden bg-white shadow-[0_8px_24px_rgba(15,31,61,.08)] hover:shadow-[0_12px_30px_rgba(15,31,61,.16)] transition-shadow"
+              >
+                <div className="relative h-[250px]" style={{ background: card.gradient, color: card.tint }}>
+                  <span className="absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-[#0f1f3d]">
+                    {card.code}
+                  </span>
+                  <svg
+                    viewBox="0 0 200 240"
+                    className="absolute inset-x-0 bottom-0 w-full"
+                    style={{ height: card.symbolHeight }}
+                    fill="currentColor"
+                    preserveAspectRatio="xMidYMax meet"
+                    aria-hidden="true"
+                  >
+                    <use href={`#${card.symbol}`} />
+                  </svg>
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(0,0,0,.6))]" />
+                  <div className="absolute left-3.5 bottom-3 text-xl font-extrabold text-white">{card.label}</div>
+                </div>
+                <div className="px-4 pt-3.5 pb-4">
+                  {n ? (
+                    <>
+                      <div className="text-[13px] text-[#4a5a75]">
+                        <b className="text-[15px] text-[#0f1f3d]">{n.free}</b> visa free
+                        <span className="mx-1">·</span>
+                        {n.alt > 0 ? `${n.alt} e-visa or arrival` : `${n.required} need a visa`}
+                      </div>
+                      <div className="mt-2.5 flex h-2 overflow-hidden rounded-full bg-[#e6ecf5]">
+                        <span style={{ width: pct(n.free), background: "#22c3a0" }} />
+                        <span style={{ width: pct(n.alt), background: "#fbbf24" }} />
+                        <span style={{ width: pct(n.required), background: "#f87171" }} />
+                      </div>
+                    </>
+                  ) : (
+                    <div className="text-[13px] text-[#4a5a75]">See entry rules</div>
+                  )}
                 </div>
               </Link>
             );
           })}
         </div>
 
-        <Link
-          to="/countries"
-          className="sm:hidden flex items-center justify-center text-primary hover:text-primary/80 font-semibold text-sm mt-6 group"
-        >
-          View all countries
-          <ArrowRight className="ml-1 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-        </Link>
+        <div className="mt-[18px] flex flex-wrap gap-x-[22px] gap-y-2 text-[13px] text-[#4a5a75]">
+          <span><span className="inline-block h-2.5 w-2.5 rounded-full bg-[#22c3a0] mr-1.5" />Visa free</span>
+          <span><span className="inline-block h-2.5 w-2.5 rounded-full bg-[#fbbf24] mr-1.5" />E-visa or on arrival</span>
+          <span><span className="inline-block h-2.5 w-2.5 rounded-full bg-[#f87171] mr-1.5" />Visa required</span>
+          <span>Counts are read live from our database.</span>
+        </div>
       </div>
     </section>
   );

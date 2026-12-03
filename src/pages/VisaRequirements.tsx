@@ -198,7 +198,7 @@ const VisaRequirements = () => {
   const otherRoutes = (more?.others || []).map(byId).filter(Boolean) as typeof countries;
   const placeRoutes = (more?.places || []).map(byId).filter(Boolean) as typeof countries;
 
-  const prose = "prose prose-slate max-w-[780px] text-[17px] leading-[1.7] text-[#2c3c58]";
+  const prose = "prose prose-slate max-w-none text-[17px] leading-[1.7] text-[#2c3c58]";
 
   return (
     <div className="min-h-screen bg-white text-[#0f1f3d]">
@@ -244,52 +244,149 @@ const VisaRequirements = () => {
         </div>
       </section>
 
-      {/* The answer */}
+      {/* Body: one grid, main column on the left, banner column on the right on every width above lg */}
       <section className="bg-[#f4f8ff] py-10 md:py-12">
         <div className={`${WRAP} flex flex-wrap items-start gap-7`}>
-          <div className="flex-[2_1_560px] min-w-0 rounded-2xl border border-[#e1e8f3] bg-white p-[22px] shadow-[0_12px_30px_rgba(15,31,61,.08)]">
-            <div className="text-xs font-bold tracking-[1.5px] text-[#5b6b85]">THE ANSWER</div>
-            {headline && answer ? (
-              <>
-                <h2 className="mt-2.5 mb-0 text-[28px] md:text-[34px] font-extrabold tracking-[-0.8px] leading-tight">{headline}</h2>
-                <p className="mt-3 mb-0 text-[17px] leading-[1.65] text-[#2c3c58]">{answer}</p>
-                {tiles.length > 0 && (
-                  <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3.5">
-                    {tiles.map((t) => (
-                      <div key={t.k} className="rounded-[14px] bg-[#f4f8ff] p-[18px]">
-                        <div className="text-[13px] font-semibold text-[#5b6b85]">{t.k}</div>
-                        <div className="mt-1 text-[22px] md:text-[26px] font-extrabold leading-tight">{t.v}</div>
-                      </div>
-                    ))}
+          <div className="flex min-w-0 flex-[2_1_600px] flex-col gap-6">
+            {/* The answer */}
+            <div className="min-w-0 rounded-2xl border border-[#e1e8f3] bg-white p-[22px] shadow-[0_12px_30px_rgba(15,31,61,.08)]">
+              <div className="text-xs font-bold tracking-[1.5px] text-[#5b6b85]">THE ANSWER</div>
+              {headline && answer ? (
+                <>
+                  <h2 className="mt-2.5 mb-0 text-[28px] md:text-[34px] font-extrabold tracking-[-0.8px] leading-tight">{headline}</h2>
+                  <p className="mt-3 mb-0 text-[17px] leading-[1.65] text-[#2c3c58]">{answer}</p>
+                  {tiles.length > 0 && (
+                    <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3.5">
+                      {tiles.map((t) => (
+                        <div key={t.k} className="rounded-[14px] bg-[#f4f8ff] p-[18px]">
+                          <div className="text-[13px] font-semibold text-[#5b6b85]">{t.k}</div>
+                          <div className="mt-1 text-[22px] md:text-[26px] font-extrabold leading-tight">{t.v}</div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <p className="mt-4 mb-0 text-sm text-[#4a5a75]">
+                    Fee and processing time are shown only where they apply to this type of entry. Confirm with the
+                    official {T} source before you travel.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h2 className="mt-2.5 mb-0 text-[28px] md:text-[34px] font-extrabold tracking-[-0.8px] leading-tight">
+                    We do not have a stored rule for this route yet
+                  </h2>
+                  <p className="mt-3 mb-0 text-[17px] leading-[1.65] text-[#2c3c58]">
+                    Check the {T} embassy or official government site for entry rules for {F} citizens, and make sure your
+                    passport is valid for the whole stay.
+                  </p>
+                </>
+              )}
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link to="/visa-search" className="inline-block rounded-xl bg-[#1458ff] hover:bg-[#0f47d1] transition-colors px-[22px] py-3.5 text-base font-bold text-white">
+                  Check another route
+                </Link>
+                <Link to={`/countries/${toCountry.slug}`} className="inline-block rounded-xl border border-[#d6deec] bg-white hover:bg-slate-50 px-[22px] py-3.5 text-base font-bold">
+                  {T} entry guide
+                </Link>
+              </div>
+            </div>
+
+            {/* Documents and notes */}
+            {visaRequirement && ((visaRequirement.requirements && visaRequirement.requirements.length > 0) || visaRequirement.notes) && (
+<div className="grid gap-5 md:grid-cols-2">
+                {visaRequirement.requirements && visaRequirement.requirements.length > 0 && (
+                  <div className="rounded-2xl border border-[#e1e8f3] bg-white p-6 md:p-7">
+                    <h2 className="m-0 text-2xl font-extrabold tracking-[-0.4px]">Required documents</h2>
+                    <ul className="mt-4 mb-0 space-y-3 p-0 list-none">
+                      {visaRequirement.requirements.map((req: string, i: number) => (
+                        <li key={i} className="flex items-start gap-3 text-[16px] leading-normal text-[#2c3c58]">
+                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#22c3a0] text-[12px] font-bold text-white" aria-hidden="true">&#10003;</span>
+                          <span>{req}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
-                <p className="mt-4 mb-0 text-sm text-[#4a5a75]">
-                  Fee and processing time are shown only where they apply to this type of entry. Confirm with the
-                  official {T} source before you travel.
-                </p>
-              </>
-            ) : (
-              <>
-                <h2 className="mt-2.5 mb-0 text-[28px] md:text-[34px] font-extrabold tracking-[-0.8px] leading-tight">
-                  We do not have a stored rule for this route yet
-                </h2>
-                <p className="mt-3 mb-0 text-[17px] leading-[1.65] text-[#2c3c58]">
-                  Check the {T} embassy or official government site for entry rules for {F} citizens, and make sure your
-                  passport is valid for the whole stay.
-                </p>
-              </>
+                {visaRequirement.notes && (
+                  <div className="rounded-2xl border border-[#e1e8f3] bg-white p-6 md:p-7">
+                    <h2 className="m-0 text-2xl font-extrabold tracking-[-0.4px]">Important notes</h2>
+                    <p className="mt-4 mb-0 text-[16px] leading-[1.65] text-[#2c3c58]">{visaRequirement.notes}</p>
+                  </div>
+                )}
+              </div>
             )}
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link to="/visa-search" className="inline-block rounded-xl bg-[#1458ff] hover:bg-[#0f47d1] transition-colors px-[22px] py-3.5 text-base font-bold text-white">
-                Check another route
-              </Link>
-              <Link to={`/countries/${toCountry.slug}`} className="inline-block rounded-xl border border-[#d6deec] bg-white hover:bg-slate-50 px-[22px] py-3.5 text-base font-bold">
-                {T} entry guide
-              </Link>
+
+            {/* Long-form guide */}
+            <div className="rounded-2xl border border-[#e1e8f3] bg-white p-6 md:p-8">
+            {displayContent ? (
+              <>
+                <h2 className={H2}>What {F} citizens need for {T}</h2>
+                <p className="mt-2 mb-0 text-[17px] text-[#4a5a75]">Read this before you book.</p>
+                <div className="mt-6">
+                  <div className={prose} dangerouslySetInnerHTML={{ __html: stripEmbeddedSchemas(displayContent) }} />
+                </div>
+              </>
+            ) : null}
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <span className="text-sm text-[#4a5a75]">Share this guide:</span>
+              <SocialShareButtons url={url} title={pageTitle} />
             </div>
+            <div className="mt-6"><AuthorBio /></div>
+            </div>
+
+            <div className="empty:hidden">
+              <AffiliateBannerContainer position="in-content" showLabel />
+            </div>
+
+            {/* FAQ */}
+            <div className="rounded-2xl border border-[#e1e8f3] bg-white p-6 md:p-8">
+            <h2 className={H2}>Frequently asked questions</h2>
+            <div className="mt-6 border-b border-[#e1e8f3]">
+              {faqs.map((f) => (
+                <div key={f.question} className="border-t border-[#e1e8f3] py-[18px]">
+                  <h3 className="m-0 text-lg font-bold">{f.question}</h3>
+                  <p className="mt-2 mb-0 text-base leading-[1.65] text-[#4a5a75]">{f.answer}</p>
+                </div>
+              ))}
+            </div>
+            </div>
+
+            {/* More routes */}
+            {(otherRoutes.length > 0 || placeRoutes.length > 0) && (
+              <div className="rounded-2xl border border-[#e1e8f3] bg-white p-6 md:p-8">
+              <h2 className={H2}>More routes</h2>
+              {otherRoutes.length > 0 && (
+                <>
+                  <div className="mb-3 mt-6 text-sm font-bold tracking-[1.5px] text-[#1458ff]">
+                    TO {T.toUpperCase()} FROM OTHER PASSPORTS
+                  </div>
+                  <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3">
+                    {otherRoutes.map((c) => (
+                      <RouteLink key={c.id} to={`/visa-requirements/${c.slug}-to-${toCountry.slug}`} label={`${c.name} to ${T}`} />
+                    ))}
+                  </div>
+                </>
+              )}
+              {placeRoutes.length > 0 && (
+                <>
+                  <div className="mb-3 mt-7 text-sm font-bold tracking-[1.5px] text-[#1458ff]">
+                    FROM {F.toUpperCase()} TO OTHER PLACES
+                  </div>
+                  <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3">
+                    {placeRoutes.map((c) => (
+                      <RouteLink key={c.id} to={`/visa-requirements/${fromCountry.slug}-to-${c.slug}`} label={`${F} to ${c.name}`} />
+                    ))}
+                  </div>
+                </>
+              )}
+              </div>
+            )}
           </div>
 
-          <aside className="flex-[1_1_280px] min-w-0 rounded-2xl border border-[#e1e8f3] bg-white p-[22px]">
+          <aside className="min-w-0 flex-[1_1_300px] lg:max-w-[340px]">
+            <div className="flex flex-col gap-[18px] lg:sticky lg:top-5">
+              <div className="rounded-2xl border border-[#e1e8f3] bg-white p-[22px]">
             <div className="mb-1.5 text-[13px] font-bold tracking-[1.5px] text-[#1458ff]">KEEP READING</div>
             {[
               { to: `/countries/${toCountry.slug}`, label: `${T} visa requirements for every passport` },
@@ -302,111 +399,14 @@ const VisaRequirements = () => {
                 {l.label}
               </Link>
             ))}
+              </div>
+              <div className="empty:hidden">
+                <AffiliateBannerContainer position="sidebar-right" showLabel />
+              </div>
+            </div>
           </aside>
         </div>
       </section>
-
-      {/* Documents and notes */}
-      {visaRequirement && ((visaRequirement.requirements && visaRequirement.requirements.length > 0) || visaRequirement.notes) && (
-        <section className="bg-white py-10 md:py-14">
-          <div className={WRAP}>
-            <div className="grid gap-5 md:grid-cols-2">
-              {visaRequirement.requirements && visaRequirement.requirements.length > 0 && (
-                <div className="rounded-[18px] bg-[#f4f8ff] p-7">
-                  <h2 className="m-0 text-2xl font-extrabold tracking-[-0.4px]">Required documents</h2>
-                  <ul className="mt-4 mb-0 space-y-3 p-0 list-none">
-                    {visaRequirement.requirements.map((req: string, i: number) => (
-                      <li key={i} className="flex items-start gap-3 text-[16px] leading-normal text-[#2c3c58]">
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#22c3a0] text-[12px] font-bold text-white" aria-hidden="true">&#10003;</span>
-                        <span>{req}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {visaRequirement.notes && (
-                <div className="rounded-[18px] bg-[#f4f8ff] p-7">
-                  <h2 className="m-0 text-2xl font-extrabold tracking-[-0.4px]">Important notes</h2>
-                  <p className="mt-4 mb-0 text-[16px] leading-[1.65] text-[#2c3c58]">{visaRequirement.notes}</p>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Long-form guide */}
-      <section className="bg-white py-10 md:py-14">
-        <div className={WRAP}>
-          {displayContent ? (
-            <>
-              <h2 className={H2}>What {F} citizens need for {T}</h2>
-              <p className="mt-2 mb-0 text-[17px] text-[#4a5a75]">Read this before you book.</p>
-              <div className="mt-6">
-                <div className={prose} dangerouslySetInnerHTML={{ __html: stripEmbeddedSchemas(displayContent) }} />
-              </div>
-            </>
-          ) : null}
-
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <span className="text-sm text-[#4a5a75]">Share this guide:</span>
-            <SocialShareButtons url={url} title={pageTitle} />
-          </div>
-          <div className="mt-6"><AuthorBio /></div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="bg-[#f4f8ff] py-10 md:py-14">
-        <div className={WRAP}>
-          <h2 className={H2}>Frequently asked questions</h2>
-          <div className="mt-6 max-w-[860px] border-b border-[#e1e8f3]">
-            {faqs.map((f) => (
-              <div key={f.question} className="border-t border-[#e1e8f3] py-[18px]">
-                <h3 className="m-0 text-lg font-bold">{f.question}</h3>
-                <p className="mt-2 mb-0 text-base leading-[1.65] text-[#4a5a75]">{f.answer}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="bg-white py-8 empty:hidden">
-        <AffiliateBannerContainer position="in-content" showLabel className={WRAP} />
-      </div>
-
-      {/* More routes */}
-      {(otherRoutes.length > 0 || placeRoutes.length > 0) && (
-        <section className="bg-white pb-12 pt-4 md:pb-16">
-          <div className={WRAP}>
-            <h2 className={H2}>More routes</h2>
-            {otherRoutes.length > 0 && (
-              <>
-                <div className="mb-3 mt-6 text-sm font-bold tracking-[1.5px] text-[#1458ff]">
-                  TO {T.toUpperCase()} FROM OTHER PASSPORTS
-                </div>
-                <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3">
-                  {otherRoutes.map((c) => (
-                    <RouteLink key={c.id} to={`/visa-requirements/${c.slug}-to-${toCountry.slug}`} label={`${c.name} to ${T}`} />
-                  ))}
-                </div>
-              </>
-            )}
-            {placeRoutes.length > 0 && (
-              <>
-                <div className="mb-3 mt-7 text-sm font-bold tracking-[1.5px] text-[#1458ff]">
-                  FROM {F.toUpperCase()} TO OTHER PLACES
-                </div>
-                <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3">
-                  {placeRoutes.map((c) => (
-                    <RouteLink key={c.id} to={`/visa-requirements/${fromCountry.slug}-to-${c.slug}`} label={`${F} to ${c.name}`} />
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-        </section>
-      )}
 
       <FAQSchema faqs={faqs} pageUrl={url} visible />
       <ArticleSchema

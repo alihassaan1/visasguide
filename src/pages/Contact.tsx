@@ -58,17 +58,10 @@ const Contact = () => {
         keywords={["contact visa guide", "visa help", "visa support", "travel documentation help", "visa questions"]}
       />
       
-      <DarkHeaderBand />
+      <DarkHeaderBand eyebrow="CONTACT" title="Contact us" lede="Questions, corrections and partnership requests." crumbs={[{label:"Contact"}]} />
       
-      <main className="container mx-auto px-4 py-12">
+      <main className="mx-auto max-w-[1200px] px-5 py-12 md:px-6">
         <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Contact Us</h1>
-            <p className="text-xl text-muted-foreground">
-              Have questions about visa requirements? We're here to help.
-            </p>
-          </div>
-
           <div className="grid md:grid-cols-2 gap-8">
             {/* Contact Form */}
             <Card>
@@ -172,7 +165,7 @@ const Contact = () => {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-br from-primary/5 to-accent/5">
+              <Card className="bg-white">
                 <CardContent className="p-6">
                   <h3 className="font-semibold mb-2">Important Notice</h3>
                   <p className="text-sm text-muted-foreground">

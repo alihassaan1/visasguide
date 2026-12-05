@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle, AlertCircle, FileText, Clock, CreditCard, Users } from "lucide-react";
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 
 const Requirements = () => {
@@ -75,8 +75,8 @@ const Requirements = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
+    <div className="min-h-screen bg-[#f4f8ff]">
+      <DarkHeaderBand />
       
       <main className="container mx-auto px-4 py-8">
         {/* SEO Header */}

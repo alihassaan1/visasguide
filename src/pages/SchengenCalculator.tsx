@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
@@ -83,7 +83,7 @@ const SchengenCalculator = () => {
     setTrips((t) => t.map((x) => (x.id === id ? { ...x, [field]: value } : x)));
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[#f4f8ff]">
       <SEOHead
         title="Schengen 90/180 Day Calculator 2026 – Free Visa Stay Calculator | Visas.Guide"
         description="Free Schengen 90/180 day calculator. Track your stays across all 29 Schengen countries, see remaining days, and avoid overstay penalties. Updated for 2026."
@@ -105,7 +105,7 @@ const SchengenCalculator = () => {
       />
       <FAQSchema faqs={faqs} />
 
-      <Header />
+      <DarkHeaderBand />
 
       <main className="flex-1 bg-background">
         <section className="bg-gradient-to-b from-primary/10 to-background border-b">

@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import { Card, CardContent } from "@/components/ui/card";
@@ -32,7 +32,7 @@ const About = () => {
     : undefined;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#f4f8ff]">
       <SEOHead
         title="About Visas.Guide — Trusted Visa Information"
         description={`Learn about visas.guide and our team helping travelers navigate visa requirements for ${allCountries?.length || "all"} countries worldwide.`}
@@ -40,7 +40,7 @@ const About = () => {
         keywords={["about visas guide", "visa information team", "travel experts", "visa specialists"]}
       />
       
-      <Header />
+      <DarkHeaderBand />
       
       <main>
         {/* Hero Section */}

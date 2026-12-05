@@ -2,7 +2,7 @@ import { useCountries } from "@/hooks/useSharedData";
 import { useLocation, Link, Navigate } from "@/lib/router-compat";
 import { useEffect } from "react";
 import { Search, Home, MapPin, FileText, Globe } from "lucide-react";
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import { Input } from "@/components/ui/input";
@@ -53,7 +53,7 @@ const NotFound = () => {
         noIndex={true}
       />
       
-      <Header />
+      <DarkHeaderBand />
       
       <main className="min-h-[70vh] bg-gradient-to-b from-background to-muted/30">
         <div className="container mx-auto px-4 py-16">

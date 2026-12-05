@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { GraduationCap, MapPin, Clock, DollarSign, FileText, CheckCircle, AlertCircle, ArrowRight, BookOpen } from "lucide-react";
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import FAQSchema from "@/components/FAQSchema";
@@ -112,7 +112,7 @@ const StudentVisa = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#f4f8ff]">
       <SEOHead
         title={`Student Visa Guide ${CURRENT_YEAR} – Requirements, Fees & Study Abroad Tips | Visas.Guide`}
         description={`Complete student visa guide for ${CURRENT_YEAR}. Requirements, processing times, fees, and expert tips for studying abroad in the US, UK, Canada, Australia, and more.`}
@@ -139,7 +139,7 @@ const StudentVisa = () => {
         }}
       />
 
-      <Header />
+      <DarkHeaderBand />
       
       <main className="container mx-auto px-4 py-8">
         {/* SEO Header */}

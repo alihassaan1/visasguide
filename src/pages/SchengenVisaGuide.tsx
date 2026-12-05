@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -61,7 +61,7 @@ const SchengenVisaGuide = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#f4f8ff]">
       <SEOHead
         title="Schengen Visa Guide 2026 — Requirements & How to Apply"
         description="Schengen visa guide: 29 member countries, requirements, application steps, fees, and tips for traveling across Europe."
@@ -79,7 +79,7 @@ const SchengenVisaGuide = () => {
       ]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       
-      <Header />
+      <DarkHeaderBand />
       
       <main className="container mx-auto px-4 py-8 max-w-5xl">
         {/* Hero Section */}

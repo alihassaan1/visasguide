@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MapPin, Users, Clock, CreditCard, CheckCircle, ArrowRight } from "lucide-react";
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import ResidencyToggle, { ResidencyType } from "@/components/ResidencyToggle";
@@ -157,14 +157,14 @@ const VisaFinder = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#f4f8ff]">
       <SEOHead
         title="Visa Finder & Visa Map – Check Visa Requirements by Country | Visas.Guide"
         description="Use our free Visa Finder and interactive visa map to instantly check visa requirements by nationality and destination. Find visa-free countries and eVisa options."
         canonical="https://visas.guide/visa-finder"
         keywords={["visa finder", "visa map", "visamap", "interactive visa map", "what countries require visas map", "check visa requirements", "do I need a visa", "visa checker tool", "visa destinations", "visa eligibility", "browse visas", "visa list", "visa requirements checker", "visa worldwide"]}
       />
-      <Header />
+      <DarkHeaderBand />
       
       <main className="container mx-auto px-4 py-8">
         {/* SEO Header */}

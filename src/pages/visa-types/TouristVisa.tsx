@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Camera, MapPin, Clock, DollarSign, FileText, CheckCircle, AlertCircle, ArrowRight } from "lucide-react";
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import FAQSchema from "@/components/FAQSchema";
@@ -101,7 +101,7 @@ const TouristVisa = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#f4f8ff]">
       <SEOHead
         title={`Tourist Visa Guide ${CURRENT_YEAR} – Requirements, Fees & Application Tips | Visas.Guide`}
         description={`Complete tourist visa guide for ${CURRENT_YEAR}. Check requirements, processing times, fees, and expert tips for popular travel destinations worldwide.`}
@@ -128,7 +128,7 @@ const TouristVisa = () => {
         }}
       />
 
-      <Header />
+      <DarkHeaderBand />
       
       <main className="container mx-auto px-4 py-8">
         {/* SEO Header */}

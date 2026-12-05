@@ -5,7 +5,7 @@ import { Rss, Copy, ExternalLink, Check } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import SEOHead from "@/components/SEOHead";
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 
 const RSS_FEED_URL = "https://visas.guide/feed";
@@ -35,8 +35,8 @@ const RSSFeed = () => {
         canonical="https://visas.guide/rss"
         keywords={["rss feed", "visa news feed", "travel updates", "visa guide rss", "immigration news"]}
       />
-      <Header />
-      <main className="min-h-screen bg-background">
+      <DarkHeaderBand />
+      <main className="min-h-screen bg-[#f4f8ff]">
         <div className="container mx-auto px-4 py-12">
           <div className="max-w-3xl mx-auto">
             {/* Hero Section */}

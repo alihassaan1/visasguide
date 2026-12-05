@@ -1,7 +1,7 @@
 import { useCountries } from "@/hooks/useSharedData";
 import { useMemo, useState } from "react";
 import { Link, useParams } from "@/lib/router-compat";
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
@@ -76,8 +76,8 @@ const PassportVisaFree = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col">
-        <Header />
+      <div className="min-h-screen flex flex-col bg-[#f4f8ff]">
+        <DarkHeaderBand />
         <main className="flex-1 container mx-auto px-4 py-10 max-w-5xl">
           <Skeleton className="h-10 w-2/3 mb-3" />
           <Skeleton className="h-5 w-1/2 mb-8" />
@@ -90,8 +90,8 @@ const PassportVisaFree = () => {
 
   if (!passport) {
     return (
-      <div className="min-h-screen flex flex-col">
-        <Header />
+      <div className="min-h-screen flex flex-col bg-[#f4f8ff]">
+        <DarkHeaderBand />
         <main className="flex-1 container mx-auto px-4 py-20 text-center">
           <h1 className="text-2xl font-bold mb-2">Passport not found</h1>
           <p className="text-muted-foreground mb-6">
@@ -136,7 +136,7 @@ const PassportVisaFree = () => {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[#f4f8ff]">
       <SEOHead title={title} description={description} canonical={canonical}
         keywords={[
           `${passport.name} passport`,
@@ -152,7 +152,7 @@ const PassportVisaFree = () => {
       ]} />
       <FAQSchema faqs={faqs} pageUrl={canonical} />
 
-      <Header />
+      <DarkHeaderBand />
       <main className="flex-1 bg-background">
         <section className="bg-gradient-to-b from-primary/10 to-background border-b">
           <div className="container mx-auto px-4 py-10 max-w-5xl">

@@ -1,7 +1,7 @@
 import { useCountries } from "@/hooks/useSharedData";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
@@ -205,7 +205,7 @@ const NewsPage = () => {
   );
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#f4f8ff]">
       <SEOHead
         title="Latest Visa News & Immigration Updates 2026 | Visas.Guide Blog"
         description="Stay informed with the latest visa policy changes, travel restrictions, immigration updates, and border news from around the world. Updated daily."
@@ -213,7 +213,7 @@ const NewsPage = () => {
         keywords={["visa news", "immigration updates", "travel restrictions", "visa policy changes", "border news", "travel updates 2026"]}
       />
 
-      <Header />
+      <DarkHeaderBand />
 
       <main className="container mx-auto px-4 py-8">
         <div className="mb-8">

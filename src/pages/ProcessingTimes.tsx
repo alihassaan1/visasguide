@@ -2,7 +2,7 @@ import { useCountries } from "@/hooks/useSharedData";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Clock, TrendingUp, TrendingDown, AlertTriangle, CheckCircle } from "lucide-react";
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 
@@ -122,14 +122,14 @@ const ProcessingTimes = () => {
   const delayedTimes = processingData.filter(item => item.status === "delayed");
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#f4f8ff]">
       <SEOHead
         title="Global Visa Processing Times & Wait Times 2026 – By Country | Visas.Guide"
         description="Check global visa processing times and visa wait times for 100+ countries. Compare current processing times for tourist, business, and student visas. Updated 2026."
         canonical="https://visas.guide/processing-times"
         keywords={["global processing times", "global processing time", "global visa processing times", "global visa processing time", "global visa wait times", "visa processing time", "visa processing times", "processing times", "visa wait times", "visit visa processing time", "visa application duration", "how long visa takes", "visa processing time by country"]}
       />
-      <Header />
+      <DarkHeaderBand />
       
       <main className="container mx-auto px-4 py-8">
         {/* SEO Header */}

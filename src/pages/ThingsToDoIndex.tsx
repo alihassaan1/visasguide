@@ -1,5 +1,5 @@
 import { Link } from "@/lib/router-compat";
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import { Card, CardContent } from "@/components/ui/card";
@@ -9,13 +9,13 @@ import { thingsToDoData } from "@/data/thingsToDo";
 const ThingsToDoIndex = () => {
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#f4f8ff]">
       <SEOHead
         title="Things to Do Around the World: Top Destination Guides (2026)"
         description="Browse expert guides to the best attractions, activities, and tours in the world's most popular destinations — from the Dominican Republic to Singapore."
         canonical="https://visas.guide/things-to-do"
       />
-      <Header />
+      <DarkHeaderBand />
       <main className="container mx-auto px-4 py-10 max-w-6xl">
         <header className="mb-10 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">

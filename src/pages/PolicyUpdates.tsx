@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Loader2, AlertTriangle, Bell, Info, AlertCircle, ExternalLink } from "lucide-react";
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
@@ -84,7 +84,7 @@ export default function PolicyUpdates() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[#f4f8ff]">
       <SEOHead
         title="Visa Policy Updates 2026 — Latest Changes Worldwide | visas.guide"
         description="Live tracker of visa policy changes, fee updates, eVisa launches and entry rule changes from every country. Updated daily."
@@ -92,7 +92,7 @@ export default function PolicyUpdates() {
       />
       <BreadcrumbSchema items={[{ name: "Home", url: "/" }, { name: "Policy Updates", url: "/policy-updates" }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetSchema) }} />
-      <Header />
+      <DarkHeaderBand />
       <main className="flex-1 container mx-auto px-4 py-8 max-w-6xl">
         <div className="mb-8">
           <h1 className="text-3xl md:text-4xl font-bold mb-3">Visa Policy Updates</h1>

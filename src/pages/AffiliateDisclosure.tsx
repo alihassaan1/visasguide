@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -7,7 +7,7 @@ import { Link } from "@/lib/router-compat";
 
 const AffiliateDisclosure = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#f4f8ff]">
       <SEOHead
         title="Affiliate Disclosure - Visas.Guide | FTC Compliance Statement"
         description="Full disclosure of Visas.Guide's affiliate relationships. Learn how we earn commissions and our commitment to unbiased recommendations."
@@ -15,7 +15,7 @@ const AffiliateDisclosure = () => {
         keywords={["affiliate disclosure", "FTC compliance", "sponsored content", "travel affiliate"]}
       />
       
-      <Header />
+      <DarkHeaderBand />
       
       <main className="container mx-auto px-4 py-12">
         <div className="max-w-4xl mx-auto">

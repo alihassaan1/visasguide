@@ -1,11 +1,11 @@
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
 const TermsOfService = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#f4f8ff]">
       <SEOHead
         title="Terms of Service | Visas.Guide"
         description="Terms of Service for Visas.Guide - Read our terms and conditions for using our visa information and travel documentation services."
@@ -13,7 +13,7 @@ const TermsOfService = () => {
         noIndex={true}
       />
       
-      <Header />
+      <DarkHeaderBand />
       
       <main className="container mx-auto px-4 py-12">
         <Card>

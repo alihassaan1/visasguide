@@ -1,5 +1,5 @@
 import { useParams, Link, Navigate } from "@/lib/router-compat";
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import FAQSchema from "@/components/FAQSchema";
@@ -40,7 +40,7 @@ const ThingsToDo = () => {
   const description = `Discover the top 10 things to do in ${data.country}: best attractions, when to visit, how to get around, travel tips, and answers to common questions.`;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#f4f8ff]">
       <SEOHead
         title={title}
         description={description}
@@ -54,7 +54,7 @@ const ThingsToDo = () => {
         ]}
       />
       <FAQSchema faqs={data.faqs} pageUrl={canonical} />
-      <Header />
+      <DarkHeaderBand />
 
       <main className="container mx-auto px-4 py-10 max-w-5xl">
         {/* Hero / H1 */}

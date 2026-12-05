@@ -1,4 +1,4 @@
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,7 +6,7 @@ import { CheckCircle, AlertTriangle, RefreshCw, Users, Shield, BookOpen } from "
 
 const EditorialPolicy = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#f4f8ff]">
       <SEOHead
         title="Editorial Policy - Visas.Guide | Content Standards & Fact-Checking"
         description="Learn about Visas.Guide's editorial standards, fact-checking process, and commitment to providing accurate, unbiased visa information to travelers worldwide."
@@ -14,7 +14,7 @@ const EditorialPolicy = () => {
         keywords={["editorial policy", "content standards", "fact checking", "visa information accuracy"]}
       />
       
-      <Header />
+      <DarkHeaderBand />
       
       <main className="container mx-auto px-4 py-12">
         <div className="max-w-4xl mx-auto">

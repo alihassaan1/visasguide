@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -50,7 +50,7 @@ const Contact = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#f4f8ff]">
       <SEOHead
         title="Contact Us – Get Visa Help & Support | Visas.Guide"
         description="Have questions about visa requirements? Contact our team for visa information, support, and travel documentation guidance. We respond within 24 hours."
@@ -58,7 +58,7 @@ const Contact = () => {
         keywords={["contact visa guide", "visa help", "visa support", "travel documentation help", "visa questions"]}
       />
       
-      <Header />
+      <DarkHeaderBand />
       
       <main className="container mx-auto px-4 py-12">
         <div className="max-w-5xl mx-auto">

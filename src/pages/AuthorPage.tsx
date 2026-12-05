@@ -1,7 +1,7 @@
 import { useParams, Link } from "@/lib/router-compat";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import Header from "@/components/Header";
+import DarkHeaderBand from "@/components/DarkHeaderBand";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -53,8 +53,8 @@ const AuthorPage = () => {
 
   if (authorLoading) {
     return (
-      <div className="min-h-screen bg-background">
-        <Header />
+      <div className="min-h-screen bg-[#f4f8ff]">
+        <DarkHeaderBand />
         <main className="container mx-auto px-4 py-8">
           <Skeleton className="h-48 w-full mb-6" />
           <Skeleton className="h-8 w-64 mb-4" />
@@ -67,8 +67,8 @@ const AuthorPage = () => {
 
   if (!author) {
     return (
-      <div className="min-h-screen bg-background">
-        <Header />
+      <div className="min-h-screen bg-[#f4f8ff]">
+        <DarkHeaderBand />
         <main className="container mx-auto px-4 py-16 text-center">
           <h1 className="text-3xl font-bold mb-4">Author Not Found</h1>
           <p className="text-muted-foreground mb-6">The author you're looking for doesn't exist.</p>
@@ -87,14 +87,14 @@ const AuthorPage = () => {
   const expertise = author.expertise as string[] || [];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#f4f8ff]">
       <SEOHead
         title={`${author.name} - ${author.role} | Visas Guide`}
         description={author.bio || `Read travel and visa articles by ${author.name}, ${author.role} at Visas Guide.`}
         canonical={`https://visas.guide/author/${slug}`}
       />
 
-      <Header />
+      <DarkHeaderBand />
 
       <main className="container mx-auto px-4 py-8">
         {/* Author Profile Header */}

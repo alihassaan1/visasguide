@@ -40,25 +40,11 @@ const About = () => {
         keywords={["about visas guide", "visa information team", "travel experts", "visa specialists"]}
       />
       
-      <DarkHeaderBand />
+      <DarkHeaderBand eyebrow="ABOUT" title="About visas.guide" lede="Your trusted companion for navigating visa requirements and travel documentation worldwide." crumbs={[{label:"About"}]} />
       
       <main>
-        {/* Hero Section */}
-        <section className="bg-gradient-to-br from-primary to-primary-foreground/10 text-primary-foreground py-16 md:py-24">
-          <div className="container mx-auto px-4">
-            <div className="max-w-3xl mx-auto text-center">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                About Visas.Guide
-              </h1>
-              <p className="text-xl text-primary-foreground/90">
-                Your trusted companion for navigating visa requirements and travel documentation worldwide.
-              </p>
-            </div>
-          </div>
-        </section>
-
         {/* Mission Section */}
-        <section className="py-16 bg-background">
+        <section className="py-14 bg-[#f4f8ff]">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
               <div className="text-center mb-12">
@@ -105,7 +91,7 @@ const About = () => {
         </section>
 
         {/* Stats Section */}
-        <section className="py-12 bg-muted">
+        <section className="py-12 bg-white">
           <div className="container mx-auto px-4">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
               <div>
@@ -129,7 +115,7 @@ const About = () => {
         </section>
 
         {/* Why Trust Us Section */}
-        <section className="py-16 bg-background">
+        <section className="py-14 bg-[#f4f8ff]">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-3xl font-bold text-center mb-12">Why Trust Visas.Guide?</h2>
@@ -238,7 +224,7 @@ const About = () => {
         </section>
 
         {/* Editorial Process Section */}
-        <section className="py-16 bg-background">
+        <section className="py-14 bg-[#f4f8ff]">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
               <div className="text-center mb-12">

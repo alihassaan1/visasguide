@@ -141,25 +141,12 @@ const BusinessVisa = () => {
         }}
       />
 
-      <DarkHeaderBand />
+      <DarkHeaderBand eyebrow="VISA TYPE" title="Business visa guide" lede="Complete guide to business visa requirements, application processes, and tips for successful approval for international business travel, meetings, and conferences." crumbs={[{label:"Visa types"},{label:"Business"}]} />
       
-      <main className="container mx-auto px-4 py-8">
-        {/* SEO Header */}
-        <div className="text-center space-y-4 mb-12">
-          <div className="flex items-center justify-center space-x-3 mb-4">
-            <Briefcase className="h-12 w-12 text-primary" />
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground">
-              Business Visa Guide
-            </h1>
-          </div>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Complete guide to business visa requirements, application processes, and tips for successful approval for international business travel, meetings, and conferences.
-          </p>
-        </div>
-
+      <main className="mx-auto max-w-[1200px] px-5 py-12 md:px-6">
         {/* Overview Section */}
         <section className="mb-16">
-          <Card className="bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
+          <Card className="bg-white border-primary/20">
             <CardContent className="p-8">
               <h2 className="text-3xl font-bold text-foreground mb-6">What is a Business Visa?</h2>
               <div className="prose prose-lg max-w-none text-foreground">
@@ -265,7 +252,7 @@ const BusinessVisa = () => {
                         </Button>
                       </Link>
                       <Link to={`/guides/${country.country.toLowerCase().replace(' ', '-')}-business-visa`} className="flex-1">
-                        <Button className="w-full bg-gradient-to-r from-primary to-primary-light text-primary-foreground">
+                        <Button className="w-full bg-white text-primary-foreground">
                           Application Guide
                           <ArrowRight className="w-4 h-4 ml-2" />
                         </Button>
@@ -358,7 +345,7 @@ const BusinessVisa = () => {
 
         {/* CTA Section */}
         <section>
-          <Card className="bg-gradient-to-r from-primary/10 to-accent/10 border-primary/30">
+          <Card className="bg-white border-primary/30">
             <CardContent className="p-8 text-center">
               <h3 className="text-2xl font-bold text-foreground mb-4">Ready to Apply for Your Business Visa?</h3>
               <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
@@ -366,7 +353,7 @@ const BusinessVisa = () => {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link to="/visa-search">
-                  <Button className="bg-gradient-to-r from-primary to-primary-light text-primary-foreground">
+                  <Button className="bg-white text-primary-foreground">
                     Search Business Visas
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>

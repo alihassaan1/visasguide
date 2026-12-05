@@ -129,22 +129,12 @@ const ProcessingTimes = () => {
         canonical="https://visas.guide/processing-times"
         keywords={["global processing times", "global processing time", "global visa processing times", "global visa processing time", "global visa wait times", "visa processing time", "visa processing times", "processing times", "visa wait times", "visit visa processing time", "visa application duration", "how long visa takes", "visa processing time by country"]}
       />
-      <DarkHeaderBand />
+      <DarkHeaderBand eyebrow="PROCESSING TIMES" title="Visa processing times" lede="Real-time visa processing times and trends for popular destinations worldwide." crumbs={[{label:"Processing times"}]} />
       
-      <main className="container mx-auto px-4 py-8">
-        {/* SEO Header */}
-        <div className="text-center space-y-4 mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground">
-            Visa Processing Times
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Real-time visa processing times and trends for popular destinations worldwide
-          </p>
-        </div>
-
+      <main className="mx-auto max-w-[1200px] px-5 py-12 md:px-6">
         {/* Quick Stats */}
         <div className="grid md:grid-cols-3 gap-6 mb-12">
-          <Card className="border-0 bg-gradient-to-r from-visa-success/10 to-visa-success/5 border-visa-success/20">
+          <Card className="border-0 bg-white border-visa-success/20">
             <CardContent className="p-6 text-center">
               <CheckCircle className="h-12 w-12 text-visa-success mx-auto mb-4" />
               <h3 className="text-2xl font-bold text-visa-success">{fastTimes.length}</h3>
@@ -152,7 +142,7 @@ const ProcessingTimes = () => {
             </CardContent>
           </Card>
           
-          <Card className="border-0 bg-gradient-to-r from-visa-info/10 to-visa-info/5 border-visa-info/20">
+          <Card className="border-0 bg-white border-visa-info/20">
             <CardContent className="p-6 text-center">
               <Clock className="h-12 w-12 text-visa-info mx-auto mb-4" />
               <h3 className="text-2xl font-bold text-visa-info">5</h3>
@@ -160,7 +150,7 @@ const ProcessingTimes = () => {
             </CardContent>
           </Card>
           
-          <Card className="border-0 bg-gradient-to-r from-visa-danger/10 to-visa-danger/5 border-visa-danger/20">
+          <Card className="border-0 bg-white border-visa-danger/20">
             <CardContent className="p-6 text-center">
               <AlertTriangle className="h-12 w-12 text-visa-danger mx-auto mb-4" />
               <h3 className="text-2xl font-bold text-visa-danger">{delayedTimes.length}</h3>
@@ -224,7 +214,7 @@ const ProcessingTimes = () => {
 
         {/* Disclaimer */}
         <section>
-          <Card className="bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20">
+          <Card className="bg-white border-primary/20">
             <CardContent className="p-8">
               <div className="flex items-start space-x-4">
                 <AlertTriangle className="h-6 w-6 text-visa-warning flex-shrink-0 mt-1" />

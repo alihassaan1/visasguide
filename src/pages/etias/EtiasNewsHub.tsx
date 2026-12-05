@@ -29,7 +29,7 @@ const EtiasNewsHub = () => {
     <EtiasLayout breadcrumbs={[{ name: "ETIAS", url: "/etias" }, { name: "News", url: "/etias/news" }]}>
       <SEOHead
         title="ETIAS News & Updates — Latest 2026 Launch Coverage"
-        description="Breaking ETIAS news: launch delays, fee changes, country rules, and official EU announcements. Updated weekly as the Q4 2026 rollout approaches."
+        description="Breaking ETIAS news: launch delays, fee changes, country rules, and official EU announcements. Updated when the official status changes."
         canonical="https://visas.guide/etias/news"
         keywords={["ETIAS news", "ETIAS updates", "ETIAS 2026", "ETIAS latest"]}
       />

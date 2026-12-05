@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, FileText, CreditCard, Clock, MapPin } from "lucide-react";
 
 const faqs = [
-  { question: "What is ETIAS?", answer: "ETIAS (European Travel Information and Authorisation System) is a pre-travel authorisation that visa-exempt nationals will need to enter 30 Schengen-area countries. It launches in the last quarter of 2026." },
+  { question: "What is ETIAS?", answer: "ETIAS (European Travel Information and Authorisation System) is a pre-travel authorisation that visa-exempt nationals will need to enter 30 European countries. It is not in operation yet and the EU has not announced a start date." },
+  { question: "Is ETIAS in operation?", answer: "No. The official EU portal says ETIAS is not in operation and that applications are not being collected. Any site selling an ETIAS approval today is not official." },
   { question: "How much does ETIAS cost?", answer: `ETIAS costs €${ETIAS_FACTS.fee.replace("€","")} per application. Applicants under 18 and over 70 are exempt from the fee but still need to apply.` },
   { question: "How long is ETIAS valid?", answer: `Up to ${ETIAS_FACTS.validityYears} years, or until your passport expires — whichever comes first. It allows unlimited entries within that period.` },
   { question: "Is ETIAS a visa?", answer: "No. ETIAS is a travel authorisation linked to your passport, similar to the US ESTA. You can still be refused entry at the border even with valid ETIAS." },
@@ -36,22 +37,29 @@ const popularCountries = [
 const EtiasHub = () => (
   <EtiasLayout breadcrumbs={[{ name: "ETIAS", url: "/etias" }]}>
     <SEOHead
-      title={`ETIAS 2026 — Complete Guide to Europe's New ${ETIAS_FACTS.fee} Travel Authorisation`}
-      description={`Everything about ETIAS: ${ETIAS_FACTS.fee} fee, ${ETIAS_FACTS.validityYears}-year validity, who needs it, how to apply, and the ${ETIAS_FACTS.launchWindow} launch date.`}
+      title={`ETIAS 2026: Complete Guide to Europe's New ${ETIAS_FACTS.fee} Travel Authorisation`}
+      description={`Everything about ETIAS: ${ETIAS_FACTS.fee} fee, ${ETIAS_FACTS.validityYears}-year validity, who needs it, how to apply, and the current official status.`}
       canonical="https://visas.guide/etias"
       keywords={["ETIAS", "ETIAS 2026", "European travel authorisation", "Schengen ETIAS", "ETIAS fee", "ETIAS application"]}
     />
     <FAQSchema visible faqs={faqs} pageUrl="https://visas.guide/etias" />
 
     <header>
-      <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-3">
-        ETIAS: Europe's New Travel Authorisation
+      <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-[#0f1f3d] mb-3">
+        ETIAS: status, who needs it and what to do
       </h1>
-      <p className="text-lg text-muted-foreground max-w-3xl">
-        Starting in {ETIAS_FACTS.launchWindow}, visa-exempt travellers will need an approved ETIAS to enter
-        any of the {ETIAS_FACTS.schengenCountries} Schengen countries. Here's what it costs, who needs it, and how to apply.
+      <p className="text-lg text-[#4a5a75] max-w-3xl">
+        The plain-language guide to the EU travel authorisation for visa-exempt travellers, updated when the official status changes.
       </p>
     </header>
+
+    <div className="rounded-2xl border border-[#f2d98a] bg-[#fff8e1] p-5">
+      <span className="text-xs font-bold tracking-[1.5px] text-[#7a4b00]">STATUS</span>
+      <p className="m-0 mt-1 text-lg font-bold text-[#0f1f3d]">ETIAS is not in operation yet. You do not need to apply.</p>
+      <p className="m-0 mt-1 text-sm text-[#6b5200]">
+        The EU has not announced a start date and will give several months' notice. Source: the official EU ETIAS portal. Checked {ETIAS_FACTS.statusCheckedOn}.
+      </p>
+    </div>
 
     <EtiasQuickFacts />
 
@@ -77,11 +85,10 @@ const EtiasHub = () => (
         seniors still need to apply — only the {ETIAS_FACTS.fee} fee is waived for them.
       </p>
 
-      <h2 className="mt-12">When does ETIAS launch?</h2>
+      <h2 className="mt-12">When does ETIAS start?</h2>
       <p>
-        The official launch window is <strong>{ETIAS_FACTS.launchWindow}</strong>. The
-        rollout has been delayed multiple times since 2021 to align with the EU Entry/Exit
-        System (EES), which goes live first. See our{" "}
+        <strong>No start date has been announced.</strong> The EU previously pointed to the last quarter of 2026 and has since
+        removed that target from its official portal. The rollout has been delayed several times since 2021. See our{" "}
         <Link to="/etias/timeline" className="text-primary hover:underline">launch timeline</Link>{" "}
         for the full history.
       </p>

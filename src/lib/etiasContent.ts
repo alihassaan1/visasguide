@@ -115,7 +115,7 @@ export const ETIAS_SUB_PAGES: Record<string, EtiasSubPageContent> = {
     slug: "schengen-countries",
     title: `Schengen Countries Requiring ETIAS, Full List of 30 Nations`,
     h1: `The ${ETIAS_FACTS.schengenCountries} Schengen countries that require ETIAS`,
-    seoDescription: `All ${ETIAS_FACTS.schengenCountries} European countries where ETIAS will be required from ${ETIAS_FACTS.launchWindow}: EU Schengen states plus Iceland, Norway, Switzerland, and Liechtenstein.`,
+    seoDescription: `All ${ETIAS_FACTS.schengenCountries} European countries where ETIAS will be required once it starts: EU Schengen states plus Iceland, Norway, Switzerland, and Liechtenstein.`,
     intro: `ETIAS applies to ${ETIAS_FACTS.schengenCountries} European countries, the 25 EU Schengen members, the 4 EFTA countries in Schengen, and Cyprus (joining in 2026). It does not apply to the UK or Ireland.`,
     sections: [
       { heading: "EU Schengen countries (25)", body: "", list: [
@@ -139,7 +139,7 @@ export const ETIAS_SUB_PAGES: Record<string, EtiasSubPageContent> = {
     title: `ETIAS Eligible Nationalities, Full List of ${ETIAS_FACTS.eligibleNationalities}+ Countries`,
     h1: "ETIAS eligible nationalities",
     seoDescription: `Around ${ETIAS_FACTS.eligibleNationalities} nationalities will need ETIAS to enter the Schengen area: USA, UK, Canada, Australia, Japan, and many more. See the full list.`,
-    intro: `If your passport is from one of the ${ETIAS_FACTS.eligibleNationalities}+ visa-waiver countries listed below, you'll need ETIAS to enter Schengen from ${ETIAS_FACTS.launchWindow}. Choose your country for a tailored guide.`,
+    intro: `If your passport is from one of the ${ETIAS_FACTS.eligibleNationalities}+ visa-waiver countries listed below, you'll need ETIAS to enter Schengen once it starts (no start date is confirmed yet). Choose your country for a tailored guide.`,
     sections: [
       { heading: "Americas", body: "", list: ["United States", "Canada", "Mexico", "Brazil", "Argentina", "Chile", "Colombia", "Peru", "Venezuela", "Uruguay", "Paraguay", "Costa Rica", "El Salvador", "Guatemala", "Honduras", "Nicaragua", "Panama"] },
       { heading: "Europe (non-Schengen)", body: "", list: ["United Kingdom", "Albania", "Bosnia and Herzegovina", "Georgia", "Moldova", "Montenegro", "North Macedonia", "Serbia", "Ukraine"] },
@@ -174,10 +174,10 @@ export const ETIAS_SUB_PAGES: Record<string, EtiasSubPageContent> = {
     slug: "faq",
     title: "ETIAS FAQ, Answers to the Most Common Questions",
     h1: "ETIAS frequently asked questions",
-    seoDescription: `${ETIAS_FACTS.fee} fee, ${ETIAS_FACTS.validityYears}-year validity, ${ETIAS_FACTS.launchWindow} launch, answers to every question travellers ask about ETIAS.`,
+    seoDescription: `${ETIAS_FACTS.fee} fee, ${ETIAS_FACTS.validityYears}-year validity, current status, answers to every question travellers ask about ETIAS.`,
     intro: "The most common ETIAS questions, answered in plain English and updated as the EU releases new guidance.",
     sections: [
-      { heading: "Is ETIAS live yet?", body: `Not yet. The official launch is ${ETIAS_FACTS.launchWindow}. You cannot apply before then, any site claiming to accept applications now is fraudulent.` },
+      { heading: "Is ETIAS live yet?", body: `Not yet. The EU has not announced a start date and is not accepting applications. Any site claiming to accept applications now is not official.` },
       { heading: `Why is ETIAS only ${ETIAS_FACTS.fee}?`, body: "The fee covers the cost of running the system and is set by EU regulation. It was originally proposed at €7, then revised upward to €20 to reflect actual operating costs." },
       { heading: "What happens if I overstay with ETIAS?", body: `ETIAS allows ${ETIAS_FACTS.maxStayDays} days in any ${ETIAS_FACTS.maxStayWindowDays}-day period. Overstaying triggers fines, deportation, and possible multi-year entry bans. The Entry/Exit System tracks your days automatically.` },
       { heading: "Does ETIAS guarantee I'll be let into the EU?", body: "No. Border officers have the final say. ETIAS approval only means you're authorised to travel to the border, not that you'll be admitted." },
@@ -190,8 +190,8 @@ export const ETIAS_SUB_PAGES: Record<string, EtiasSubPageContent> = {
     slug: "after-brexit",
     title: "ETIAS After Brexit, What UK Travellers Need to Know",
     h1: "ETIAS after Brexit: a UK traveller's guide",
-    seoDescription: `Since Brexit, UK passport holders need ETIAS to visit the Schengen area from ${ETIAS_FACTS.launchWindow}. ${ETIAS_FACTS.fee} fee, ${ETIAS_FACTS.validityYears}-year validity, 90/180 day rule.`,
-    intro: `Brexit ended freedom of movement for UK citizens. From ${ETIAS_FACTS.launchWindow}, British passport holders will need ETIAS to enter the 30 Schengen countries, exactly like Americans and Canadians. Here's what changes and what doesn't.`,
+    seoDescription: `Since Brexit, UK passport holders will need ETIAS to visit the Schengen area once it starts. ${ETIAS_FACTS.fee} fee, ${ETIAS_FACTS.validityYears}-year validity, 90/180 day rule.`,
+    intro: `Brexit ended freedom of movement for UK citizens. Once ETIAS starts, British passport holders will need ETIAS to enter the 30 Schengen countries, exactly like Americans and Canadians. Here's what changes and what doesn't.`,
     sections: [
       { heading: "Why UK travellers now need ETIAS", body: "After Brexit, UK nationals lost EU citizenship rights and became third-country nationals for Schengen purposes. The UK was added to the visa-waiver list, which is precisely the list that ETIAS applies to." },
       { heading: "What stays the same", body: "", list: [

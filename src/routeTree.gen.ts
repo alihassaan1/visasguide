@@ -30,6 +30,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
 import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as VisaSearchRouteImport } from './routes/visa-search'
+import { Route as VideosRouteImport } from './routes/videos'
 import { Route as CountrySlugCitySlugRouteImport } from './routes/$countrySlug.$citySlug'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminAdPerformanceRouteImport } from './routes/admin/ad-performance'
@@ -189,6 +190,11 @@ const UnsubscribeRoute = UnsubscribeRouteImport.update({
 const VisaSearchRoute = VisaSearchRouteImport.update({
   id: '/visa-search',
   path: '/visa-search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideosRoute = VideosRouteImport.update({
+  id: '/videos',
+  path: '/videos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CountrySlugCitySlugRoute = CountrySlugCitySlugRouteImport.update({
@@ -493,6 +499,7 @@ export interface FileRoutesByFullPath {
   '/terms-of-service': typeof TermsOfServiceRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/visa-search': typeof VisaSearchRoute
+  '/videos': typeof VideosRoute
   '/$countrySlug/$citySlug': typeof CountrySlugCitySlugRoute
   '/admin/ad-performance': typeof AdminAdPerformanceRoute
   '/admin/affiliate-manager': typeof AdminAffiliateManagerRoute
@@ -570,6 +577,7 @@ export interface FileRoutesByTo {
   '/terms-of-service': typeof TermsOfServiceRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/visa-search': typeof VisaSearchRoute
+  '/videos': typeof VideosRoute
   '/$countrySlug/$citySlug': typeof CountrySlugCitySlugRoute
   '/admin/ad-performance': typeof AdminAdPerformanceRoute
   '/admin/affiliate-manager': typeof AdminAffiliateManagerRoute
@@ -649,6 +657,7 @@ export interface FileRoutesById {
   '/terms-of-service': typeof TermsOfServiceRoute
   '/unsubscribe': typeof UnsubscribeRoute
   '/visa-search': typeof VisaSearchRoute
+  '/videos': typeof VideosRoute
   '/$countrySlug/$citySlug': typeof CountrySlugCitySlugRoute
   '/admin/ad-performance': typeof AdminAdPerformanceRoute
   '/admin/affiliate-manager': typeof AdminAffiliateManagerRoute
@@ -729,6 +738,7 @@ export interface FileRouteTypes {
     | '/terms-of-service'
     | '/unsubscribe'
     | '/visa-search'
+    | '/videos'
     | '/$countrySlug/$citySlug'
     | '/admin/ad-performance'
     | '/admin/affiliate-manager'
@@ -806,6 +816,7 @@ export interface FileRouteTypes {
     | '/terms-of-service'
     | '/unsubscribe'
     | '/visa-search'
+    | '/videos'
     | '/$countrySlug/$citySlug'
     | '/admin/ad-performance'
     | '/admin/affiliate-manager'
@@ -884,6 +895,7 @@ export interface FileRouteTypes {
     | '/terms-of-service'
     | '/unsubscribe'
     | '/visa-search'
+    | '/videos'
     | '/$countrySlug/$citySlug'
     | '/admin/ad-performance'
     | '/admin/affiliate-manager'
@@ -963,6 +975,7 @@ export interface RootRouteChildren {
   TermsOfServiceRoute: typeof TermsOfServiceRoute
   UnsubscribeRoute: typeof UnsubscribeRoute
   VisaSearchRoute: typeof VisaSearchRoute
+  VideosRoute: typeof VideosRoute
   CountrySlugCitySlugRoute: typeof CountrySlugCitySlugRoute
   AdminAuthRoute: typeof AdminAuthRoute
   AuthorSlugRoute: typeof AuthorSlugRoute
@@ -1138,6 +1151,13 @@ declare module '@tanstack/react-router' {
       path: '/visa-search'
       fullPath: '/visa-search'
       preLoaderRoute: typeof VisaSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/videos': {
+      id: '/videos'
+      path: '/videos'
+      fullPath: '/videos'
+      preLoaderRoute: typeof VideosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$countrySlug/$citySlug': {
@@ -1617,6 +1637,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsOfServiceRoute: TermsOfServiceRoute,
   UnsubscribeRoute: UnsubscribeRoute,
   VisaSearchRoute: VisaSearchRoute,
+  VideosRoute: VideosRoute,
   CountrySlugCitySlugRoute: CountrySlugCitySlugRoute,
   AdminAuthRoute: AdminAuthRoute,
   AuthorSlugRoute: AuthorSlugRoute,

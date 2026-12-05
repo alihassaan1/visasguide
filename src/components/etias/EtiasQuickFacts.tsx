@@ -11,7 +11,8 @@ export const ETIAS_FACTS = {
   processingMinutes: "Minutes to 30 days",
   maxStayDays: 90,
   maxStayWindowDays: 180,
-  launchWindow: "Q4 2026",
+  launchWindow: "a date the EU has not yet announced",
+  statusCheckedOn: "5 Dec 2026",
   schengenCountries: 30,
   eligibleNationalities: 60,
 } as const;

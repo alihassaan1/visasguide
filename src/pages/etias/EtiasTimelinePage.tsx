@@ -10,8 +10,8 @@ const events = [
   { date: "2022", title: "Second delay", body: "Launch rescheduled to May 2023 to align with the Entry/Exit System (EES) rollout." },
   { date: "2023", title: "Third delay", body: "Launch pushed to 2024, then to mid-2025, then to a 6-month period after EES went live." },
   { date: "October 2025", title: "EES launches", body: "The Entry/Exit System began phased rollout at EU external borders, replacing passport stamping with biometric registration." },
-  { date: "Q4 2026", title: "ETIAS launch (current target)", body: `Official ETIAS launch in the final quarter of 2026, with a 6-month transitional period during which travel without ETIAS is still permitted. The ${ETIAS_FACTS.fee} fee will apply from the start.` },
-  { date: "Mid-2027 (expected)", title: "ETIAS fully mandatory", body: "After the transitional grace period, ETIAS will be strictly enforced. Travellers without a valid authorisation will be denied boarding." },
+  { date: "2026", title: "Late 2026 target removed", body: "The EU had said ETIAS would start in the last quarter of 2026. In July 2026 the official portal dropped that target. It now says ETIAS is not in operation and that a start date will be announced several months before launch." },
+  { date: "To be announced", title: "ETIAS start", body: "The EU says the start of ETIAS will be followed by a transitional period and then a grace period, each lasting at least six months. No start date has been published." },
 ];
 
 const EtiasTimelinePage = () => (
@@ -23,7 +23,7 @@ const EtiasTimelinePage = () => (
   >
     <SEOHead
       title="ETIAS Launch Timeline — Every Delay From 2018 to 2026"
-      description={`Full history of ETIAS launch delays from the 2018 regulation to the ${ETIAS_FACTS.launchWindow} go-live. Updated as the EU publishes new dates.`}
+      description={`Full history of ETIAS launch delays from the 2018 regulation to the current status. Updated as the EU publishes new dates.`}
       canonical="https://visas.guide/etias/timeline"
       keywords={["ETIAS timeline", "when does ETIAS launch", "ETIAS delays", "ETIAS launch date"]}
     />
@@ -34,7 +34,7 @@ const EtiasTimelinePage = () => (
       </h1>
       <p className="text-lg text-muted-foreground max-w-3xl">
         ETIAS has been delayed half a dozen times since 2018. Here's every major milestone and
-        the current path to the {ETIAS_FACTS.launchWindow} launch.
+        the current status: no start date has been announced.
       </p>
     </header>
 

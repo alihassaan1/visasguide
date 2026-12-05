@@ -5,17 +5,10 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Clock, DollarSign, FileText, Globe, Users, MapPin, TrendingUp, Plane, CheckCircle, ChevronDown, ChevronUp, Search } from "lucide-react";
-import { Input } from "@/components/ui/input";
 import { countryCodeToFlagEmoji } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import SEOHead from "@/components/SEOHead";
 import NewsletterSignup from "@/components/NewsletterSignup";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
-import CountryHero from "@/components/CountryHero";
 import AuthorBio from "@/components/AuthorBio";
 import RelatedContent from "@/components/RelatedContent";
 import ArticleSchema from "@/components/ArticleSchema";
@@ -214,8 +207,36 @@ const CountryGuide = () => {
 
   const visaFreeCount = country.visa_free_destinations || computedVisaFreeCount || 0;
 
+
+  const cardCls = "box-border rounded-2xl border border-[#e1e8f3] bg-white p-[22px]";
+  const eyebrowCls = "text-[13px] font-bold tracking-[1.5px] text-[#1458ff]";
+  const reqs = visaRequirements || [];
+  const countOf = (...types: string[]) => reqs.filter((r) => types.includes(r.requirement_type)).length;
+  const typeRows = [
+    { label: "Visa free", count: countOf("visa_free"), color: "#12b886" },
+    { label: "Visa on arrival", count: countOf("visa_on_arrival"), color: "#4dabf7" },
+    { label: "e-Visa / eTA", count: countOf("evisa_required", "eTA_required"), color: "#845ef7" },
+    { label: "Visa required", count: countOf("visa_required"), color: "#f08c00" },
+  ];
+  const totalRoutes = reqs.length;
+  const facts = [
+    { label: "Capital", value: country.capital },
+    { label: "Currency", value: country.currency },
+    { label: "Language", value: country.language },
+    { label: "Region", value: country.region },
+    { label: "Population", value: country.population ? formatNumber(country.population) : null },
+    { label: "Annual visitors", value: country.annual_tourists ? formatNumber(country.annual_tourists) : null },
+    { label: "Peak season", value: country.peak_travel_months },
+  ].filter((f) => f.value) as { label: string; value: string }[];
+  const routeList = showAllVisitors ? reqs : reqs.slice(0, 12);
+  const faqItems = [
+    { q: `Who needs a visa for ${country.name}?`, a: totalRoutes ? `It depends on your passport. ${typeRows[3].count} of the ${totalRoutes} passports in our data need a visa before travel, and the rest are visa free, on arrival or e-Visa.` : `It depends on your passport. Pick yours above to see the answer for ${country.name}.` },
+    ...(totalRoutes ? [{ q: `Which passports are visa free for ${country.name}?`, a: `${typeRows[0].count} passports in our data. Use the route links above for the exact stay length for your own.` }] : []),
+    { q: `What documents do I need to travel to ${country.name}?`, a: "Generally a valid passport (with at least 6 months validity), proof of return travel, proof of accommodation and enough funds. Some passports also need a visa or eVisa." },
+  ];
+
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-white">
       <SEOHead
         title={metaTitle}
         description={metaDescription}
@@ -269,368 +290,201 @@ const CountryGuide = () => {
         pageUrl={`https://visas.guide/countries/${country.slug}`}
       />
 
-      <Header />
-      
-      <main className="container mx-auto px-4 py-6">
-        {/* Breadcrumbs */}
-        <Breadcrumb className="mb-4">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link to="/">Home</Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link to="/countries">Countries</Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{country.name}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
 
-        {/* Country Hero — now includes overlay stats + passport-check CTA */}
-        <CountryHero country={country} visaFreeCount={visaFreeCount} />
+      <div className="bg-[radial-gradient(900px_600px_at_85%_20%,#173a66_0%,#0b1b2e_65%)] text-white">
+        <Header variant="dark" />
+        <div className="mx-auto flex max-w-[1200px] flex-col items-start gap-4 px-5 pb-14 pt-10 md:px-6">
+          <nav className="text-sm text-[#9fb2cc]" aria-label="Breadcrumb">
+            <Link to="/" className="hover:text-white">Home</Link> / <Link to="/countries" className="hover:text-white">Destinations</Link> / <span className="text-white">{country.name}</span>
+          </nav>
+          <div className="text-sm font-bold tracking-[2px] text-[#5eead4]">COUNTRY GUIDE</div>
+          <h1 className="m-0 max-w-[900px] text-[36px] font-extrabold leading-[1.1] tracking-[-1.2px] md:text-[48px]">{ctrName} visa requirements</h1>
+          <p className="m-0 max-w-[720px] text-[17px] leading-relaxed text-[#c3d0e4] md:text-[19px]">
+            See who can enter {country.name} visa free, who needs a visa, and what changed in {new Date().getFullYear()}.
+          </p>
+        </div>
+      </div>
 
-        {/* Visa Alert Ticker */}
-        <VisaAlertTicker countryId={country.id} countryName={country.name} />
-
-        {/* Recent visa policy changes timeline */}
-        <CountryPolicyTimeline countryId={country.id} countrySlug={country.slug} countryName={country.name} />
-
-        {/* Two Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-6">
-          {/* Main Content - Left Column */}
-          <div className="lg:col-span-2 space-y-6">
-
-
-            {/* Popular Cities */}
-            <CityCards 
-              countryId={country.id} 
-              countrySlug={country.slug} 
-              countryName={country.name} 
-            />
-
-            {/* Check Your Visa CTA */}
-            <Card id="check-visa" className="bg-gradient-to-r from-primary/5 to-accent/5 border-primary/20 scroll-mt-24">
-
-              <CardContent className="p-5">
-                <h3 className="text-lg font-bold flex items-center gap-2 mb-3">
-                  <Users className="h-5 w-5 text-primary" />
-                  Do YOU Need a Visa for {country.name}?
-                </h3>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Select your passport country to see exact requirements
-                </p>
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <div className="flex-1">
-                    <CountryCombobox
-                      countries={allCountries || []}
-                      value={selectedPassportCountry}
-                      onValueChange={setSelectedPassportCountry}
-                      placeholder="Your passport country..."
-                    />
-                  </div>
-                  <Button
-                    onClick={() => {
-                      if (selectedPassportCountry && allCountries) {
-                        const fromCountry = allCountries.find(c => c.id === selectedPassportCountry);
-                        if (fromCountry) {
-                          navigate(`/visa-requirements/${fromCountry.slug}-to-${country.slug}-visa-requirements`);
-                        }
-                      }
-                    }}
-                    disabled={!selectedPassportCountry}
-                    className="shrink-0"
-                  >
-                    Check Requirements →
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Who Can Visit Section */}
-            <Card>
-              <CardHeader className="pb-3">
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <Plane className="h-5 w-5" />
-                  Who Can Visit {country.name}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                {visaRequirements && visaRequirements.length > 0 ? (
-                  <>
-                    {(showAllVisitors || visitorSearch) && (
-                      <div className="relative mb-3">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <Input
-                          value={visitorSearch}
-                          onChange={(e) => setVisitorSearch(e.target.value)}
-                          placeholder="Search passport country..."
-                          className="pl-9"
-                        />
+      <section className="bg-[#f4f8ff] py-12">
+        <div className="mx-auto max-w-[1200px] px-5 md:px-6">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-5">
+            <div className={cardCls}>
+              <div className={eyebrowCls}>WHO CAN ENTER {country.name.toUpperCase()}</div>
+              {totalRoutes > 0 ? (
+                <>
+                  <p className="mb-3 mt-2 text-[15px] text-[#4a5a75]">Entry type for {totalRoutes} passports travelling to {country.name}.</p>
+                  {typeRows.map((r) => (
+                    <div key={r.label} className="my-2 flex items-center gap-3">
+                      <div className="w-[120px] shrink-0 text-[15px] font-semibold sm:w-[150px]">{r.label}</div>
+                      <div className="h-4 flex-1 rounded-full bg-[#eef3fb]">
+                        <div className="h-4 rounded-full" style={{ width: `${(r.count / totalRoutes) * 100}%`, background: r.color }} />
                       </div>
-                    )}
-                    <div className="space-y-2">
-                      {(() => {
-                        const q = visitorSearch.trim().toLowerCase();
-                        const filtered = q
-                          ? visaRequirements.filter((r) => r.from_country?.name?.toLowerCase().includes(q))
-                          : visaRequirements;
-                        const list = (showAllVisitors || q) ? filtered : filtered.slice(0, 8);
-                        if (list.length === 0) {
-                          return <p className="text-muted-foreground text-sm py-4 text-center">No countries match your search.</p>;
-                        }
-                        return list.map((req) => (
-                          <Link
-                            key={req.id}
-                            to={`/visa-requirements/${req.from_country?.slug}-to-${country.slug}-visa-requirements`}
-                            className="flex items-center justify-between p-2.5 border rounded-lg hover:bg-muted/50 transition-colors"
-                          >
-                            <div className="flex items-center gap-2">
-                              <span className="text-lg">{req.from_country?.flag_emoji || countryCodeToFlagEmoji(req.from_country?.code) || '🏳️'}</span>
-                              <span className="font-medium text-sm">{req.from_country?.name}</span>
-                            </div>
-                            <Badge className={`text-xs ${getRequirementColor(req.requirement_type)}`}>
-                              {formatRequirementType(req.requirement_type)}
-                            </Badge>
-                          </Link>
-                        ));
-                      })()}
+                      <div className="w-[46px] text-right font-extrabold">{r.count}</div>
                     </div>
-                    {visaRequirements.length > 8 && !visitorSearch && (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => setShowAllVisitors(!showAllVisitors)}
-                        className="w-full mt-2 text-muted-foreground hover:text-foreground"
-                      >
-                        {showAllVisitors ? (
-                          <>
-                            <ChevronUp className="h-4 w-4 mr-1" />
-                            Show Less
-                          </>
-                        ) : (
-                          <>
-                            <ChevronDown className="h-4 w-4 mr-1" />
-                            Show All {visaRequirements.length} Countries
-                          </>
-                        )}
-                      </Button>
-                    )}
-                  </>
-                ) : (
-                  <p className="text-muted-foreground text-sm py-4 text-center">Visa requirement data coming soon.</p>
-                )}
-              </CardContent>
-            </Card>
+                  ))}
+                </>
+              ) : (
+                <p className="mt-2 text-[15px] text-[#4a5a75]">Visa requirement data for this destination is coming soon.</p>
+              )}
+            </div>
+
+            <div className={cardCls}>
+              <div className={`${eyebrowCls} mb-2.5`}>{country.name.toUpperCase()} AT A GLANCE</div>
+              {facts.map((f) => (
+                <div key={f.label} className="flex justify-between gap-4 border-t border-[#e9eef6] py-2.5 text-[15px]">
+                  <span className="text-[#4a5a75]">{f.label}</span>
+                  <b className="text-right">{f.value}</b>
+                </div>
+              ))}
+            </div>
+
+            <div className={cardCls}>
+              <VisaAlertTicker countryId={country.id} countryName={country.name} />
+              <CountryPolicyTimeline countryId={country.id} countrySlug={country.slug} countryName={country.name} />
+            </div>
+
+            {country.passport_rank != null && (
+              <div className={cardCls}>
+                <div className={eyebrowCls}>THE {country.name.toUpperCase()} PASSPORT</div>
+                <div className="mt-1.5 text-[44px] font-extrabold">#{country.passport_rank}</div>
+                <p className="mb-3 text-[15px] text-[#4a5a75]">in the visas.guide passport ranking</p>
+                {visaFreeCount > 0 && <div className="mb-4 text-[15px] leading-[1.9]">{visaFreeCount} visa-free or easy-entry destinations</div>}
+                <Link to="/passport-index" className="inline-block rounded-xl border border-[#d6deec] bg-white px-[22px] py-3.5 text-base font-bold">See the full ranking</Link>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section id="check-visa" className="scroll-mt-24 bg-white py-14">
+        <div className="mx-auto max-w-[1200px] px-5 md:px-6">
+          <h2 className="m-0 text-[28px] font-extrabold leading-[1.15] tracking-[-0.8px] md:text-[34px]">Check {country.name} from your passport</h2>
+          <p className="mt-2 text-[17px] text-[#4a5a75]">Pick any passport to see the answer on its own page.</p>
+          <div className="mt-6 flex max-w-[760px] flex-col gap-3 sm:flex-row">
+            <div className="flex-1">
+              <CountryCombobox countries={allCountries || []} value={selectedPassportCountry} onValueChange={setSelectedPassportCountry} placeholder="Your passport country..." />
+            </div>
+            <button
+              type="button"
+              disabled={!selectedPassportCountry}
+              onClick={() => {
+                const from = (allCountries || []).find((c) => c.id === selectedPassportCountry);
+                if (from) navigate(`/visa-requirements/${from.slug}-to-${country.slug}-visa-requirements`);
+              }}
+              className="shrink-0 rounded-xl bg-[#1458ff] px-[22px] py-3.5 text-base font-bold text-white disabled:opacity-50"
+            >
+              Check requirements
+            </button>
+          </div>
+
+          {routeList.length > 0 && (
+            <>
+              <div className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-3">
+                {routeList.map((req) => (
+                  <Link
+                    key={req.id}
+                    to={`/visa-requirements/${req.from_country?.slug}-to-${country.slug}-visa-requirements`}
+                    className="flex items-center justify-between gap-2.5 rounded-[14px] border border-[#e1e8f3] bg-white px-[18px] py-[15px] text-[15px] font-semibold hover:border-[#1458ff]"
+                  >
+                    <span className="truncate">{req.from_country?.flag_emoji || countryCodeToFlagEmoji(req.from_country?.code) || "🏳️"} {req.from_country?.name} to {country.name}</span>
+                    <span className="text-[#1458ff]">→</span>
+                  </Link>
+                ))}
+              </div>
+              {visaRequirements && visaRequirements.length > 12 && (
+                <button type="button" onClick={() => setShowAllVisitors(!showAllVisitors)} className="mt-4 text-[15px] font-bold text-[#1458ff]">
+                  {showAllVisitors ? "Show fewer passports" : `Show all ${visaRequirements.length} passports`}
+                </button>
+              )}
+            </>
+          )}
+        </div>
+      </section>
+
+      <section className="bg-[#f4f8ff] py-14">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap gap-8 px-5 md:px-6">
+          <div className="min-w-0 flex-[2_1_600px] space-y-8">
+            <div>
+              <h2 className="m-0 text-[28px] font-extrabold leading-[1.15] tracking-[-0.8px] md:text-[34px]">{country.name} entry guide</h2>
+              <p className="mt-2 text-[17px] text-[#4a5a75]">What to know before you go.</p>
+            </div>
+
+            {guideContent && (
+              <div className="rounded-2xl border border-[#e1e8f3] bg-white p-6">
+                <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: stripEmbeddedSchemas(guideContent.content) }} />
+              </div>
+            )}
+
+            <CityCards countryId={country.id} countrySlug={country.slug} countryName={country.name} />
 
             {processingTimes && processingTimes.length > 0 && (
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="text-lg flex items-center gap-2">
-                    <Clock className="h-5 w-5" />
-                    Processing Times
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-2">
-                    {processingTimes.slice(0, 5).map((time) => (
-                      <div key={time.id} className="flex items-center justify-between p-2.5 border rounded-lg">
-                        <div>
-                          <p className="font-medium text-sm">{time.visa_type}</p>
-                          {time.embassy_location && (
-                            <p className="text-xs text-muted-foreground">{time.embassy_location}</p>
-                          )}
-                        </div>
-                        <Badge variant="outline" className="text-xs">
-                          {time.processing_time_days} days
-                        </Badge>
-                      </div>
-                    ))}
+              <div className={cardCls}>
+                <div className={`${eyebrowCls} mb-2`}>PROCESSING TIMES</div>
+                {processingTimes.slice(0, 5).map((t) => (
+                  <div key={t.id} className="flex items-center justify-between gap-4 border-t border-[#e9eef6] py-2.5 text-[15px]">
+                    <span><b>{t.visa_type}</b>{t.embassy_location ? <span className="text-[#4a5a75]"> · {t.embassy_location}</span> : null}</span>
+                    <span className="font-bold">{t.processing_time_days} days</span>
                   </div>
-                </CardContent>
-              </Card>
+                ))}
+              </div>
             )}
 
-            {/* Entry Requirements Checklist */}
-            <Card>
-              <CardHeader className="pb-3">
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <CheckCircle className="h-5 w-5" />
-                  Entry Requirements Checklist
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="p-3 bg-muted/50 rounded-lg">
-                    <h4 className="font-semibold text-sm mb-2">Essential Documents</h4>
-                    <ul className="text-sm space-y-1.5 text-muted-foreground">
-                      <li className="flex items-start gap-2">
-                        <CheckCircle className="h-3.5 w-3.5 text-green-500 mt-0.5 shrink-0" />
-                        <span>Valid passport (6+ months validity)</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle className="h-3.5 w-3.5 text-green-500 mt-0.5 shrink-0" />
-                        <span>Visa or eVisa (if required)</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle className="h-3.5 w-3.5 text-green-500 mt-0.5 shrink-0" />
-                        <span>Return/onward ticket</span>
-                      </li>
-                    </ul>
-                  </div>
-                  <div className="p-3 bg-muted/50 rounded-lg">
-                    <h4 className="font-semibold text-sm mb-2">May Be Required</h4>
-                    <ul className="text-sm space-y-1.5 text-muted-foreground">
-                      <li className="flex items-start gap-2">
-                        <CheckCircle className="h-3.5 w-3.5 text-blue-500 mt-0.5 shrink-0" />
-                        <span>Proof of accommodation</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle className="h-3.5 w-3.5 text-blue-500 mt-0.5 shrink-0" />
-                        <span>Proof of sufficient funds</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle className="h-3.5 w-3.5 text-blue-500 mt-0.5 shrink-0" />
-                        <span>Travel insurance</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className={cardCls}>
+                <div className={`${eyebrowCls} mb-2`}>ESSENTIAL DOCUMENTS</div>
+                <ul className="m-0 list-disc space-y-1.5 pl-5 text-[15px] text-[#2c3c58]">
+                  <li>Valid passport (6+ months validity)</li>
+                  <li>Visa or eVisa, if required</li>
+                  <li>Return or onward ticket</li>
+                </ul>
+              </div>
+              <div className={cardCls}>
+                <div className={`${eyebrowCls} mb-2`}>MAY BE REQUIRED</div>
+                <ul className="m-0 list-disc space-y-1.5 pl-5 text-[15px] text-[#2c3c58]">
+                  <li>Proof of accommodation</li>
+                  <li>Proof of sufficient funds</li>
+                  <li>Travel insurance</li>
+                </ul>
+              </div>
+            </div>
 
-            {/* Country Guide Content */}
-            {guideContent && (
-              <Card>
-                <CardContent className="p-6">
-                  <div 
-                    className="prose prose-sm max-w-none dark:prose-invert"
-                    dangerouslySetInnerHTML={{ __html: stripEmbeddedSchemas(guideContent.content) }}
-                  />
-                </CardContent>
-              </Card>
-            )}
-
-            {/* GetYourGuide Widget - Only shows if configured in database */}
-            <GetYourGuideWidget 
-              countryId={country.id}
-              numberOfItems={4}
-            />
-
-            {/* Social Share */}
-            <SocialShareButtons
-              url={`https://visas.guide/countries/${country.slug}`}
-              title={`${country.name} Visa Guide`}
-              description={`Complete visa requirements and travel guide for ${country.name}`}
-            />
-
-            {/* Author Bio */}
+            <GetYourGuideWidget countryId={country.id} numberOfItems={4} />
+            <SocialShareButtons url={`https://visas.guide/countries/${country.slug}`} title={`${country.name} Visa Guide`} description={`Complete visa requirements and travel guide for ${country.name}`} />
             <AuthorBio writerId={guideContent?.writer_id ?? undefined} />
           </div>
 
-          {/* Sidebar - Right Column */}
-          <div className="space-y-5">
-            {/* Country Quick Facts */}
-            <Card className="overflow-hidden">
-              <CardHeader className="pb-3 border-b">
-                <CardTitle className="text-base flex items-center gap-2">
-                  <Globe className="h-4 w-4 text-muted-foreground" />
-                  Quick Facts
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-0">
-                <dl className="divide-y divide-border">
-                  {[
-                    { icon: MapPin, label: "Capital", value: country.capital },
-                    { icon: DollarSign, label: "Currency", value: country.currency },
-                    { icon: Globe, label: "Region", value: country.region },
-                    { icon: FileText, label: "Language", value: country.language },
-                    { icon: Users, label: "Population", value: country.population ? formatNumber(country.population) : null },
-                    country.tourism_revenue_usd ? { icon: DollarSign, label: "Tourism Revenue", value: `$${formatNumber(country.tourism_revenue_usd)}` } : null,
-                    country.peak_travel_months ? { icon: TrendingUp, label: "Peak Season", value: country.peak_travel_months } : null,
-                  ].filter(Boolean).map((row, i) => {
-                    const Icon = (row as any).icon;
-                    return (
-                      <div key={i} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
-                        <dt className="flex items-center gap-2 text-muted-foreground">
-                          <Icon className="h-4 w-4" />
-                          {(row as any).label}
-                        </dt>
-                        <dd className="font-medium text-foreground text-right truncate max-w-[60%]">
-                          {(row as any).value || "N/A"}
-                        </dd>
-                      </div>
-                    );
-                  })}
-                </dl>
-              </CardContent>
-            </Card>
-
-            {/* Top Visitor Origins */}
-            {country.top_source_countries && country.top_source_countries.length > 0 && (
-              <Card>
-                <CardHeader className="pb-3 border-b">
-                  <CardTitle className="text-base flex items-center gap-2">
-                    <Users className="h-4 w-4 text-muted-foreground" />
-                    Top Visitor Origins
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-4">
-                  <div className="flex flex-wrap gap-2">
-                    {country.top_source_countries.slice(0, 5).map((c, i) => (
-                      <Badge key={i} variant="secondary" className="text-xs font-medium px-3 py-1.5">
-                        {c}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-
-            {/* Sponsored Banner */}
+          <aside className="min-w-0 flex-[1_1_300px] space-y-5 lg:max-w-[340px] lg:self-start lg:sticky lg:top-6">
             <div>
-              <span className="text-xs text-muted-foreground block mb-1 text-center">Sponsored</span>
+              <span className="mb-1 block text-center text-[11px] font-bold tracking-[1px] text-[#8a98b0]">SPONSORED</span>
               <AffiliateBannerContainer position="sidebar-right" />
             </div>
-
-            {/* Newsletter Signup */}
             <NewsletterSignup variant="sidebar" />
+            <RelatedContent currentSlug={country.slug} contentType="country" country={country.slug} />
+            <RelatedSearches countryId={country.id} countrySlug={country.slug} countryName={country.name} />
+          </aside>
+        </div>
+      </section>
 
-            {/* Related Content */}
-            <RelatedContent
-              currentSlug={country.slug}
-              contentType="country"
-              country={country.slug}
-            />
-
-            {/* Related Searches — SEO internal linking */}
-            <RelatedSearches
-              countryId={country.id}
-              countrySlug={country.slug}
-              countryName={country.name}
-            />
+      <section className="bg-white py-14">
+        <div className="mx-auto max-w-[1200px] px-5 md:px-6">
+          <h2 className="m-0 text-[28px] font-extrabold leading-[1.15] tracking-[-0.8px] md:text-[34px]">Frequently asked questions</h2>
+          <div className="mt-6 max-w-[860px] border-b border-[#e1e8f3]">
+            {faqItems.map((f) => (
+              <div key={f.q} className="border-t border-[#e1e8f3] py-[18px]">
+                <h3 className="m-0 text-lg font-bold">{f.q}</h3>
+                <p className="m-0 mt-2 text-base leading-[1.65] text-[#4a5a75]">{f.a}</p>
+              </div>
+            ))}
           </div>
         </div>
+      </section>
 
-        {/* Article Schema */}
-        <ArticleSchema
-          title={`${country.name} Visa Guide`}
-          description={`Complete visa requirements and travel guide for ${country.name}. Entry requirements, visa types, and travel tips.`}
-          url={`https://visas.guide/countries/${country.slug}`}
-          keywords={[
-            `${country.name} visa`,
-            `${country.name} travel guide`,
-            "visa requirements",
-            country.continent || ""
-          ].filter(Boolean)}
-        />
-      </main>
+      <ArticleSchema
+        title={`${country.name} Visa Guide`}
+        description={`Complete visa requirements and travel guide for ${country.name}. Entry requirements, visa types, and travel tips.`}
+        url={`https://visas.guide/countries/${country.slug}`}
+        keywords={[`${country.name} visa`, `${country.name} travel guide`, "visa requirements", country.continent || ""].filter(Boolean)}
+      />
 
       <StickyVisaCheckBar
         countries={allCountries || []}

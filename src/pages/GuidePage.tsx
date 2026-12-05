@@ -5,17 +5,18 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import SocialShareButtons from "@/components/SocialShareButtons";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Clock, Calendar, ChevronRight, BookOpen, ArrowLeft } from "lucide-react";
+import { BookOpen, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatArticleContent } from "@/lib/contentFormatter";
 import { AffiliateBannerContainer } from "@/components/AffiliateBannerContainer";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import { useCountries } from "@/hooks/useSharedData";
+import { guidePhoto } from "@/lib/guide-photo";
 
 const GuidePage = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { data: countries = [] } = useCountries();
 
   const { data: guide, isLoading, error } = useQuery({
     queryKey: ['guide', slug],
@@ -37,7 +38,7 @@ const GuidePage = () => {
     queryFn: async () => {
       const { data } = await supabase
         .from('guides')
-        .select('id, title, slug, guide_type, difficulty, read_time_minutes')
+        .select('id, title, slug, guide_type, difficulty, read_time_minutes, country_id, featured_image_url')
         .neq('slug', slug)
         .limit(3);
       return data || [];
@@ -100,183 +101,100 @@ const GuidePage = () => {
   }
 
   const pageUrl = `https://visas.guide/guides/${slug}`;
+  const diffClass: Record<string, string> = {
+    easy: "bg-[#d9f7ee] text-[#0b6b52]",
+    medium: "bg-[#fdf1cf] text-[#7a5200]",
+    hard: "bg-[#fde2e2] text-[#8f2323]",
+  };
+  const heroPhoto = guidePhoto(guide, countries, 1200, 600);
+  const chip = "rounded-full bg-white/15 px-3 py-1.5 text-[13px] font-bold";
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-white">
       <SEOHead
         title={guide.seo_title || guide.title}
         description={guide.seo_description || guide.excerpt || `Complete guide to ${guide.title}`}
         canonical={pageUrl}
         ogType="article"
       />
-      <Header />
 
-      <main>
-        {/* Hero Section */}
-        <section className="bg-gradient-to-br from-primary/10 via-background to-accent/10 py-12 md:py-16">
-          <div className="container mx-auto px-4">
-            {/* Breadcrumbs */}
-            <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
-              <Link to="/" className="hover:text-primary transition-colors">Home</Link>
-              <ChevronRight className="h-4 w-4" />
-              <Link to="/guides" className="hover:text-primary transition-colors">Guides</Link>
-              <ChevronRight className="h-4 w-4" />
-              <span className="text-foreground truncate max-w-[200px]">{guide.title}</span>
-            </nav>
+      <div className="bg-[radial-gradient(900px_600px_at_85%_20%,#173a66_0%,#0b1b2e_65%)] text-white">
+        <Header variant="dark" />
+        <div className="mx-auto flex max-w-[1200px] flex-col items-start gap-4 px-5 pb-14 pt-10 md:px-6">
+          <nav className="text-sm text-[#9fb2cc]" aria-label="Breadcrumb">
+            <Link to="/" className="hover:text-white">Home</Link> / <Link to="/guides" className="hover:text-white">Guides</Link> / <span className="text-white">{guide.title}</span>
+          </nav>
+          <div className="text-sm font-bold uppercase tracking-[2px] text-[#5eead4]">{(guide.guide_type || "guide").replace(/[-_]/g, " ")}</div>
+          <h1 className="m-0 max-w-[900px] text-[36px] font-extrabold leading-[1.1] tracking-[-1.2px] md:text-[48px]">{guide.title}</h1>
+          {guide.excerpt && <p className="m-0 max-w-[720px] text-[17px] leading-relaxed text-[#c3d0e4] md:text-[19px]">{guide.excerpt}</p>}
+          <div className="flex flex-wrap gap-2.5">
+            {guide.difficulty && <span className={`rounded-full px-3 py-1.5 text-[13px] font-bold capitalize ${diffClass[guide.difficulty.toLowerCase()] || "bg-white/15"}`}>{guide.difficulty}</span>}
+            {guide.read_time_minutes && <span className={chip}>{guide.read_time_minutes} min read</span>}
+            {guide.published_at && <span className={chip}>{formatDate(guide.published_at)}</span>}
+          </div>
+        </div>
+      </div>
 
-            <div className="max-w-4xl">
-              {/* Badges */}
-              <div className="flex flex-wrap gap-2 mb-4">
-                <Badge variant="secondary" className="capitalize">
-                  {guide.guide_type?.replace(/-/g, ' ') || 'Guide'}
-                </Badge>
-                {guide.difficulty && (
-                  <Badge className={getDifficultyColor(guide.difficulty)}>
-                    {guide.difficulty}
-                  </Badge>
-                )}
-              </div>
+      <section className="bg-[#f4f8ff] py-12">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap gap-8 px-5 md:px-6">
+          <article className="min-w-0 flex-[2_1_600px] space-y-6">
+            {heroPhoto && (
+              <img
+                src={heroPhoto}
+                alt={guide.title}
+                className="aspect-[2/1] w-full rounded-2xl object-cover"
+                onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+              />
+            )}
+            <div className="rounded-2xl border border-[#e1e8f3] bg-white p-6 md:p-8">
+              <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: formatArticleContent(guide.content) }} />
+            </div>
 
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-                {guide.title}
-              </h1>
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#e1e8f3] bg-white p-[22px]">
+              <div className="text-[19px] font-extrabold">Check your own route</div>
+              <Link to="/visa-search" className="rounded-xl bg-[#1458ff] px-[22px] py-3.5 font-bold text-white">Open the Visa Checker</Link>
+            </div>
 
-              {guide.excerpt && (
-                <p className="text-lg text-muted-foreground mb-6 max-w-2xl">
-                  {guide.excerpt}
-                </p>
-              )}
+            <AffiliateBannerContainer position="in-content" />
 
-              {/* Meta Info */}
-              <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-                {guide.read_time_minutes && (
-                  <div className="flex items-center gap-1.5">
-                    <Clock className="h-4 w-4" />
-                    <span>{guide.read_time_minutes} min read</span>
+            <div>
+              <p className="mb-3 text-sm text-[#4a5a75]">Share this guide:</p>
+              <SocialShareButtons url={pageUrl} title={guide.title} description={guide.excerpt || ''} />
+            </div>
+          </article>
+
+          <aside className="min-w-0 flex-[1_1_300px] space-y-5 lg:max-w-[340px] lg:sticky lg:top-6 lg:self-start">
+            <div>
+              <span className="mb-1 block text-center text-[11px] font-bold tracking-[1px] text-[#8a98b0]">SPONSORED</span>
+              <AffiliateBannerContainer position="sidebar-right" />
+            </div>
+            <NewsletterSignup variant="sidebar" />
+          </aside>
+        </div>
+      </section>
+
+      {relatedGuides && relatedGuides.length > 0 && (
+        <section className="bg-white py-14">
+          <div className="mx-auto max-w-[1200px] px-5 md:px-6">
+            <h2 className="m-0 text-[28px] font-extrabold tracking-[-0.8px] md:text-[32px]">More guides</h2>
+            <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-5">
+              {relatedGuides.map((r) => (
+                <Link key={r.id} to={`/guides/${r.slug}`} className="block overflow-hidden rounded-2xl border border-[#e1e8f3] bg-white">
+                  {guidePhoto(r, countries, 600, 300) ? (
+                    <img src={guidePhoto(r, countries, 600, 300) as string} alt={r.title} loading="lazy" className="h-[140px] w-full object-cover" onError={(e) => { (e.target as HTMLImageElement).style.visibility = "hidden"; }} />
+                  ) : (
+                    <div className="h-[140px] w-full bg-[#dfe8f6]" />
+                  )}
+                  <div className="px-4 py-3.5">
+                    <div className="line-clamp-2 font-bold">{r.title}</div>
+                    {r.read_time_minutes && <div className="mt-1 text-sm text-[#4a5a75]">{r.read_time_minutes} min read</div>}
                   </div>
-                )}
-                {guide.published_at && (
-                  <div className="flex items-center gap-1.5">
-                    <Calendar className="h-4 w-4" />
-                    <span>{formatDate(guide.published_at)}</span>
-                  </div>
-                )}
-              </div>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
-
-        {/* Content Section */}
-        <section className="py-12">
-          <div className="container mx-auto px-4">
-            <div className="grid lg:grid-cols-[1fr_300px] gap-8">
-              {/* Main Content */}
-              <article className="max-w-none">
-                <Card>
-                  <CardContent className="p-6 md:p-8">
-                    <div 
-                      className="prose prose-lg max-w-none dark:prose-invert
-                        prose-headings:font-bold prose-headings:text-foreground
-                        prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-5 prose-h2:pt-6 prose-h2:border-t prose-h2:border-border/40
-                        prose-h3:text-xl prose-h3:mt-10 prose-h3:mb-4
-                        prose-h4:text-lg prose-h4:mt-8 prose-h4:mb-3
-                        prose-p:text-muted-foreground prose-p:leading-[1.8] prose-p:mb-6
-                        prose-li:text-muted-foreground prose-li:mb-2 prose-li:leading-relaxed
-                        prose-ul:my-6 prose-ul:space-y-2 prose-ol:my-6 prose-ol:space-y-2
-                        prose-strong:text-foreground prose-strong:font-semibold
-                        prose-a:text-primary prose-a:no-underline hover:prose-a:underline
-                        prose-blockquote:border-l-primary prose-blockquote:bg-muted/50 prose-blockquote:py-3 prose-blockquote:px-5 prose-blockquote:rounded-r-lg prose-blockquote:my-8 prose-blockquote:italic
-                        prose-img:rounded-lg prose-img:shadow-md prose-img:my-8"
-                      dangerouslySetInnerHTML={{ __html: formatArticleContent(guide.content) }}
-                    />
-                  </CardContent>
-                </Card>
-
-                {/* In-Content Banner */}
-                <div className="my-8">
-                  <AffiliateBannerContainer position="in-content" />
-                </div>
-
-                {/* Social Share */}
-                <div className="mt-8">
-                  <p className="text-sm text-muted-foreground mb-3">Share this guide:</p>
-                  <SocialShareButtons 
-                    url={pageUrl} 
-                    title={guide.title} 
-                    description={guide.excerpt || ''} 
-                  />
-                </div>
-              </article>
-
-              {/* Sidebar */}
-              <aside className="space-y-6 lg:sticky lg:top-20 self-start">
-                {/* Sidebar Banner */}
-                <AffiliateBannerContainer position="sidebar-right" />
-
-                {/* Related Guides */}
-                {relatedGuides && relatedGuides.length > 0 && (
-                  <Card>
-                    <CardContent className="p-6">
-                      <h3 className="font-semibold mb-4">Related Guides</h3>
-                      <div className="space-y-3">
-                        {relatedGuides.map((related) => (
-                          <Link 
-                            key={related.id}
-                            to={`/guides/${related.slug}`}
-                            className="block p-3 rounded-lg bg-muted/50 hover:bg-muted transition-colors"
-                          >
-                            <p className="font-medium text-sm line-clamp-2">{related.title}</p>
-                            <div className="flex items-center gap-2 mt-2 text-xs text-muted-foreground">
-                              {related.read_time_minutes && (
-                                <span>{related.read_time_minutes} min</span>
-                              )}
-                              {related.difficulty && (
-                                <Badge variant="outline" className="text-xs py-0">
-                                  {related.difficulty}
-                                </Badge>
-                              )}
-                            </div>
-                          </Link>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                )}
-
-                {/* Newsletter */}
-                <NewsletterSignup />
-
-                {/* Quick Links */}
-                <Card>
-                  <CardContent className="p-6">
-                    <h3 className="font-semibold mb-4">Quick Links</h3>
-                    <div className="space-y-2">
-                      <Link 
-                        to="/visa-search" 
-                        className="block text-sm text-muted-foreground hover:text-primary transition-colors"
-                      >
-                        → Check Visa Requirements
-                      </Link>
-                      <Link 
-                        to="/passport-index" 
-                        className="block text-sm text-muted-foreground hover:text-primary transition-colors"
-                      >
-                        → Passport Rankings
-                      </Link>
-                      <Link 
-                        to="/countries" 
-                        className="block text-sm text-muted-foreground hover:text-primary transition-colors"
-                      >
-                        → Explore Countries
-                      </Link>
-                    </div>
-                  </CardContent>
-                </Card>
-              </aside>
-            </div>
-          </div>
-        </section>
-      </main>
+      )}
 
       <Footer />
     </div>

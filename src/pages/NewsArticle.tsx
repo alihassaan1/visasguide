@@ -3,13 +3,10 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Calendar, Clock, ExternalLink, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import NewsletterSignup from "@/components/NewsletterSignup";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { formatArticleContent } from "@/lib/contentFormatter";
 import { getBlogFallbackImage, isBrokenImageUrl } from "@/lib/blogImageMap";
 import AuthorBio from "@/components/AuthorBio";
@@ -100,6 +97,7 @@ const NewsArticle = () => {
   });
 
   const formatDate = (dateString: string) => {
+    if (!dateString) return '';
     return new Date(dateString).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
@@ -193,8 +191,11 @@ const NewsArticle = () => {
   const isRecentlyUpdated = updatedAt && 
     (new Date().getTime() - new Date(updatedAt).getTime()) < 7 * 24 * 60 * 60 * 1000;
 
+  const chip = "rounded-full bg-white/15 px-3 py-1.5 text-[13px] font-bold";
+  const eyebrow = "text-[13px] font-bold tracking-[1.5px] text-[#1458ff]";
+
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-white">
       <SEOHead
         title={metaTitle}
         description={metaDescription}
@@ -206,8 +207,7 @@ const NewsArticle = () => {
         ogImage={featuredImage || undefined}
         keywords={[...tags, ...categories, "visa news", "travel news", "immigration updates"]}
       />
-      
-      {/* Article Schema for SEO */}
+
       <ArticleSchema
         title={title}
         description={metaDescription}
@@ -220,231 +220,96 @@ const NewsArticle = () => {
         wordCount={content?.split(/\s+/).length}
       />
 
-      <Header />
-      
-      <main className="container mx-auto px-4 py-8">
-        {/* Breadcrumbs */}
-        <Breadcrumb className="mb-6">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link to="/">Home</Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link to="/blog">Blog</Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>{title.substring(0, 40)}...</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-
-        {/* Back Button */}
-        <div className="mb-6">
-          <Link to="/blog">
-            <Button variant="ghost" size="sm">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Blog
-            </Button>
-          </Link>
+      <div className="bg-[radial-gradient(900px_600px_at_85%_20%,#173a66_0%,#0b1b2e_65%)] text-white">
+        <Header variant="dark" />
+        <div className="mx-auto flex max-w-[1200px] flex-col items-start gap-4 px-5 pb-14 pt-10 md:px-6">
+          <nav className="text-sm text-[#9fb2cc]" aria-label="Breadcrumb">
+            <Link to="/" className="hover:text-white">Home</Link> / <Link to="/blog" className="hover:text-white">Blog</Link> / <span className="text-white">{title.length > 48 ? title.substring(0, 48) + "..." : title}</span>
+          </nav>
+          <div className="text-sm font-bold uppercase tracking-[2px] text-[#5eead4]">{categories?.[0] || "News"}</div>
+          <h1 className="m-0 max-w-[900px] text-[36px] font-extrabold leading-[1.1] tracking-[-1.2px] md:text-[48px]">{title}</h1>
+          {excerpt && <p className="m-0 max-w-[720px] text-[17px] leading-relaxed text-[#c3d0e4] md:text-[19px]">{excerpt}</p>}
+          <div className="flex flex-wrap gap-2.5">
+            {publishedAt && <span className={chip}>{formatDate(publishedAt)}</span>}
+            {authorName && <span className={chip}>By {authorName}</span>}
+            {sourceName && <span className={chip}>Source: {sourceName}</span>}
+            {isRecentlyUpdated && <span className="rounded-full bg-[#d9f7ee] px-3 py-1.5 text-[13px] font-bold text-[#0b6b52]">Recently updated</span>}
+          </div>
         </div>
+      </div>
 
-        {/* Two Column Layout */}
-        <div className="grid lg:grid-cols-3 gap-8">
-          {/* Main Content - 2/3 width */}
-          <article className="lg:col-span-2 mb-12">
-            <header className="mb-8">
-              <div className="flex flex-wrap gap-2 mb-4">
-                {categories?.slice(0, 3).map((category: string, index: number) => (
-                  <Badge key={index} variant="secondary">{category}</Badge>
-                ))}
-                {isRecentlyUpdated && (
-                  <Badge className="bg-green-500 text-white">Recently Updated</Badge>
-                )}
-              </div>
-              
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-                {title}
-              </h1>
-              
-              {excerpt && (
-                <p className="text-xl text-muted-foreground mb-6 leading-relaxed">
-                  {excerpt}
-                </p>
-              )}
-
-              <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
-                <div className="flex items-center gap-6 text-sm text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <Calendar className="h-4 w-4" />
-                    {formatDate(publishedAt!)}
-                  </div>
-                  {authorName && (
-                    <div className="flex items-center gap-2">
-                      <span>By {authorName}</span>
-                    </div>
-                  )}
-                  {sourceName && (
-                    <div className="flex items-center gap-2">
-                      <span>Source: {sourceName}</span>
-                    </div>
-                  )}
-                </div>
-                
-                <SocialShareButtons
-                  url={`https://visas.guide/blog/${slug}`}
-                  title={title}
-                  description={excerpt || undefined}
-                />
-              </div>
-            </header>
-
-            {/* Featured Image */}
+      <section className="bg-[#f4f8ff] py-12">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap gap-8 px-5 md:px-6">
+          <article className="min-w-0 flex-[2_1_600px] space-y-6">
             {featuredImage && (
-              <div className="mb-8">
-                <img 
-                  src={featuredImage} 
-                  alt={`${title} - Visa and travel news illustration`}
-                  className="w-full rounded-lg shadow-lg"
-                  loading="lazy"
-                  onError={(e) => {
-                    // Hide broken images gracefully
-                    (e.target as HTMLImageElement).style.display = 'none';
-                  }}
-                />
-              </div>
+              <img
+                src={featuredImage}
+                alt={`${title} - visa and travel news illustration`}
+                className="w-full rounded-2xl"
+                loading="lazy"
+                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+              />
             )}
-
-            {/* Article Content */}
-            <div className="prose prose-lg dark:prose-invert max-w-none
-              prose-headings:font-bold prose-headings:text-foreground
-              prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-5 prose-h2:pt-6 prose-h2:border-t prose-h2:border-border/40
-              prose-h3:text-xl prose-h3:mt-10 prose-h3:mb-4
-              prose-h4:text-lg prose-h4:mt-8 prose-h4:mb-3
-              prose-p:text-muted-foreground prose-p:leading-[1.8] prose-p:mb-6
-              prose-a:text-primary prose-a:no-underline hover:prose-a:underline
-              prose-strong:text-foreground prose-strong:font-semibold
-              prose-ul:my-6 prose-ul:space-y-2 prose-ol:my-6 prose-ol:space-y-2
-              prose-li:text-muted-foreground prose-li:mb-2 prose-li:leading-relaxed
-              prose-blockquote:border-l-primary prose-blockquote:bg-muted/50 prose-blockquote:py-3 prose-blockquote:px-5 prose-blockquote:rounded-r-lg prose-blockquote:my-8 prose-blockquote:italic
-              prose-img:rounded-lg prose-img:shadow-md prose-img:my-8">
+            <div className="rounded-2xl border border-[#e1e8f3] bg-white p-6 md:p-8">
               {content ? (
-                <div dangerouslySetInnerHTML={{ __html: formatArticleContent(content) }} />
+                <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: formatArticleContent(content) }} />
               ) : (
-                <div className="text-muted-foreground">
-                  <p>Article content is not available. Please visit the original source for the full article.</p>
-                </div>
+                <p className="text-[#4a5a75]">Article content is not available. Please visit the original source for the full article.</p>
               )}
-            </div>
-
-            {/* Tags */}
-            {tags && tags.length > 0 && (
-              <div className="mt-8 pt-8 border-t">
-                <h3 className="text-sm font-medium text-muted-foreground mb-3">Tags:</h3>
-                <div className="flex flex-wrap gap-2">
-                  {tags.map((tag: string, index: number) => (
-                    <Badge key={index} variant="outline">{tag}</Badge>
+              {tags && tags.length > 0 && (
+                <div className="mt-8 flex flex-wrap gap-2 border-t border-[#e9eef6] pt-6">
+                  {tags.map((tag: string, i: number) => (
+                    <span key={i} className="rounded-full bg-[#eef3fc] px-3 py-1.5 text-[13px] font-semibold">{tag}</span>
                   ))}
                 </div>
-              </div>
-            )}
+              )}
+            </div>
 
-            {/* Author Bio */}
+            <div className="box-border rounded-2xl border border-[#e1e8f3] bg-white p-[22px]">
+              <div className={eyebrow}>CHECK YOUR ROUTE</div>
+              <p className="mb-3.5 mt-2 text-base text-[#4a5a75]">Check the rule for your passport and destination.</p>
+              <Link to="/visa-search" className="inline-block rounded-xl bg-[#1458ff] px-[22px] py-3.5 font-bold text-white">Open the Visa Checker</Link>
+            </div>
+
+            <div>
+              <SocialShareButtons url={`https://visas.guide/blog/${slug}`} title={title} description={excerpt || undefined} />
+            </div>
             <AuthorBio writerId={writerId} />
-
-            {/* Related Content */}
-            <RelatedContent
-              currentSlug={slug || ''}
-              contentType="blog"
-              country={categories?.[0]}
-            />
+            <RelatedContent currentSlug={slug || ''} contentType="blog" country={categories?.[0]} />
           </article>
 
-          {/* Right Sidebar */}
-          <aside className="lg:col-span-1">
-            <div className="lg:sticky lg:top-20 space-y-6">
-              {/* Sponsored Ad Zone */}
-              <div>
-                <span className="text-xs text-muted-foreground block mb-1 text-center">Sponsored</span>
-                <AffiliateBannerContainer position="sidebar-right" />
-              </div>
-
-              {/* Newsletter Signup */}
-              <Card>
-                <CardContent className="p-0">
-                  <NewsletterSignup variant="sidebar" />
-                </CardContent>
-              </Card>
-
-              {/* Second Ad Zone */}
-              <Card className="bg-muted/30 border-dashed">
-                <CardContent className="p-6 text-center">
-                  <span className="text-xs text-muted-foreground block mb-2">Advertisement</span>
-                  <div className="h-[250px] bg-muted/50 rounded-sm flex items-center justify-center">
-                    {/* Ad placeholder */}
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Affiliate Banners - in-content position */}
-              <AffiliateBannerContainer position="in-content" />
+          <aside className="min-w-0 flex-[1_1_300px] space-y-5 lg:max-w-[340px] lg:sticky lg:top-6 lg:self-start">
+            <div>
+              <span className="mb-1 block text-center text-[11px] font-bold tracking-[1px] text-[#8a98b0]">SPONSORED</span>
+              <AffiliateBannerContainer position="sidebar-right" />
             </div>
+            <NewsletterSignup variant="sidebar" />
+            <AffiliateBannerContainer position="in-content" />
           </aside>
         </div>
+      </section>
 
-        {/* Related Articles (only for news_articles) - full width below */}
-        {relatedArticles && relatedArticles.length > 0 && (
-          <section className="mt-12">
-            <h2 className="text-2xl font-bold mb-6">Related Articles</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {relatedArticles && relatedArticles.length > 0 && (
+        <section className="bg-white py-14">
+          <div className="mx-auto max-w-[1200px] px-5 md:px-6">
+            <h2 className="m-0 text-[28px] font-extrabold tracking-[-0.8px] md:text-[32px]">Related articles</h2>
+            <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-5">
               {relatedArticles.map((related) => (
-                <Card key={related.id} className="overflow-hidden hover:shadow-lg transition-shadow">
+                <Link key={related.id} to={`/blog/${related.slug}`} className="block overflow-hidden rounded-2xl border border-[#e1e8f3] bg-white">
                   {related.featured_image_url && (
-                    <div className="aspect-video bg-muted">
-                      <img 
-                        src={related.featured_image_url} 
-                        alt={related.title}
-                        className="w-full h-full object-cover"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).style.display = 'none';
-                        }}
-                      />
-                    </div>
+                    <img src={related.featured_image_url} alt={related.title} loading="lazy" className="h-[140px] w-full object-cover" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
                   )}
-                  <CardContent className="p-4">
-                    <div className="flex gap-2 mb-2">
-                      {related.categories?.slice(0, 1).map((category, index) => (
-                        <Badge key={index} variant="secondary" className="text-xs">{category}</Badge>
-                      ))}
-                    </div>
-                    <h3 className="font-semibold line-clamp-2 mb-2">
-                      <Link 
-                        to={`/blog/${related.slug}`}
-                        className="hover:text-primary transition-colors"
-                      >
-                        {related.title}
-                      </Link>
-                    </h3>
-                    <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
-                      {related.excerpt}
-                    </p>
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <Calendar className="h-3 w-3" />
-                      {formatDate(related.published_at!)}
-                    </div>
-                  </CardContent>
-                </Card>
+                  <div className="px-4 py-3.5">
+                    <div className="line-clamp-2 font-bold">{related.title}</div>
+                    {related.published_at && <div className="mt-1 text-sm text-[#4a5a75]">{formatDate(related.published_at)}</div>}
+                  </div>
+                </Link>
               ))}
             </div>
-          </section>
-        )}
-      </main>
-      
+          </div>
+        </section>
+      )}
+
       <Footer />
     </div>
   );

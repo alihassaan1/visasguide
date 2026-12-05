@@ -3,14 +3,10 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { MapPin, Users, Star, ArrowLeft, Calendar, Shield, Bus } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useEffect } from "react";
 import SEOHead from "@/components/SEOHead";
 import NewsletterSignup from "@/components/NewsletterSignup";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { AffiliateBannerContainer } from "@/components/AffiliateBannerContainer";
 import TouristAttractionSchema from "@/components/TouristAttractionSchema";
 import VisaRecap from "@/components/VisaRecap";
@@ -82,10 +78,10 @@ const CityPage = () => {
             <h1 className="text-2xl font-bold mb-4">City Not Found</h1>
             <p className="text-muted-foreground mb-6">The city you're looking for doesn't exist in our database.</p>
             <Link to={`/countries/${countrySlug}`}>
-              <Button variant="outline">
-                <ArrowLeft className="h-4 w-4 mr-2" />
+              <span className="inline-flex items-center gap-2 rounded-xl border border-[#d6deec] px-4 py-2.5 font-semibold">
+                <ArrowLeft className="h-4 w-4" />
                 Back to Country
-              </Button>
+              </span>
             </Link>
           </div>
         </main>
@@ -98,16 +94,30 @@ const CityPage = () => {
   const metaDescription = city.meta_description || 
     `Discover the best tours and activities in ${city.name}, ${city.country?.name}. Book experiences, explore attractions, and plan your perfect trip.`;
 
+
+  const cardCls = "box-border rounded-2xl border border-[#e1e8f3] bg-white p-[22px]";
+  const eyebrowCls = "text-[13px] font-bold tracking-[1.5px] text-[#1458ff]";
+  const countryName = city.country?.name || "";
+  const essentials = [
+    { title: "Best time to visit", text: city.best_time_to_visit },
+    { title: "Safety tips", text: city.safety_tips },
+    { title: "Getting around", text: city.getting_around },
+  ].filter((e) => e.text);
+  const facts = [
+    { label: "Country", value: countryName },
+    { label: "Status", value: city.is_capital ? "Capital city" : null },
+    { label: "Population", value: city.population ? formatNumber(city.population) : null },
+    { label: "Best time", value: city.best_time_to_visit ? city.best_time_to_visit.split(",")[0] : null },
+  ].filter((f) => f.value) as { label: string; value: string }[];
+
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-white">
       <SEOHead
         title={metaTitle}
         description={metaDescription}
         canonical={`https://visas.guide/${city.country?.slug}/${city.slug}`}
         keywords={[`${city.name} tours`, `${city.name} activities`, `things to do in ${city.name}`, `${city.name} travel guide`, city.country?.name || '']}
       />
-      
-      {/* TouristAttraction Schema for SEO */}
       <TouristAttractionSchema
         name={city.name}
         description={city.description || `Discover tours and activities in ${city.name}, ${city.country?.name}`}
@@ -116,298 +126,95 @@ const CityPage = () => {
         url={`https://visas.guide/${city.country?.slug}/${city.slug}`}
         attractions={city.attractions || []}
       />
-      
-      <Header />
-      
-      <main>
-        {/* Hero Section */}
-        <div 
-          className="relative h-[300px] md:h-[400px] bg-cover bg-center"
-          style={{ 
-            backgroundImage: city.hero_image_url 
-              ? `url(${city.hero_image_url})` 
-              : `url(https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1920&q=80)`
-          }}
-        >
-          {/* Lighter overlay to show image better */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-          <div className="container mx-auto px-4 h-full flex flex-col justify-end pb-8 relative z-10">
-            {/* Breadcrumbs */}
-            <Breadcrumb className="mb-4">
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild>
-                    <Link to="/" className="text-white/80 hover:text-white">Home</Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator className="text-white/60" />
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild>
-                    <Link to="/countries" className="text-white/80 hover:text-white">Countries</Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator className="text-white/60" />
-                <BreadcrumbItem>
-                  <BreadcrumbLink asChild>
-                    <Link to={`/countries/${city.country?.slug}`} className="text-white/80 hover:text-white">
-                      {city.country?.name}
-                    </Link>
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator className="text-white/60" />
-                <BreadcrumbItem>
-                  <BreadcrumbPage className="text-white">{city.name}</BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
 
-            <div className="flex items-center gap-3 mb-2">
-              <span className="text-4xl">{city.country?.flag_emoji || '🏙️'}</span>
+      <div className="bg-[radial-gradient(900px_600px_at_85%_20%,#173a66_0%,#0b1b2e_65%)] text-white">
+        <Header variant="dark" />
+        <div className="mx-auto flex max-w-[1200px] flex-col items-start gap-4 px-5 pb-14 pt-10 md:px-6">
+          <nav className="text-sm text-[#9fb2cc]" aria-label="Breadcrumb">
+            <Link to="/" className="hover:text-white">Home</Link> / <Link to="/countries" className="hover:text-white">Countries</Link> / <Link to={`/countries/${city.country?.slug}`} className="hover:text-white">{countryName}</Link> / <span className="text-white">{city.name}</span>
+          </nav>
+          <div className="text-sm font-bold tracking-[2px] text-[#5eead4]">CITY GUIDE</div>
+          <h1 className="m-0 text-[36px] font-extrabold leading-[1.1] tracking-[-1.2px] md:text-[48px]">{city.name} travel and visa guide</h1>
+          <p className="m-0 max-w-[720px] text-[17px] leading-relaxed text-[#c3d0e4] md:text-[19px]">What to know before you go, with the entry rules for {countryName}.</p>
+        </div>
+      </div>
+
+      <section className="bg-[#f4f8ff] py-12">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap gap-8 px-5 md:px-6">
+          <div className="min-w-0 flex-[2_1_600px] space-y-8">
+            {city.country?.id && (
+              <VisaRecap countryId={city.country.id} countrySlug={city.country.slug} countryName={city.country.name} />
+            )}
+
+            {city.description && (
+              <div className={cardCls}>
+                <h2 className="m-0 text-[26px] font-extrabold tracking-[-0.5px]">About {city.name}</h2>
+                <p className="mb-0 mt-3 text-[17px] leading-[1.75] text-[#2c3c58]">{city.description}</p>
+              </div>
+            )}
+
+            {essentials.length > 0 && (
+              <div className="grid gap-4">
+                {essentials.map((e) => (
+                  <div key={e.title} className={cardCls}>
+                    <div className={eyebrowCls}>{e.title.toUpperCase()}</div>
+                    <p className="mb-0 mt-2 text-base leading-[1.7] text-[#2c3c58]">{e.text}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {city.attractions && city.attractions.length > 0 && (
               <div>
-                <h1 className="text-3xl md:text-4xl font-bold text-white">{city.name}</h1>
-                <p className="text-white/80">{city.country?.name} • Discover Tours & Activities</p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-3 mt-4">
-              {city.is_capital && (
-                <Badge className="bg-yellow-500/90 text-yellow-950">
-                  <Star className="h-3 w-3 mr-1" /> Capital City
-                </Badge>
-              )}
-              {city.population && (
-                <Badge variant="secondary" className="bg-white/20 text-white border-0">
-                  <Users className="h-3 w-3 mr-1" /> {formatNumber(city.population)} population
-                </Badge>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Quick Facts Bar */}
-        <div className="bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 border-y border-primary/10">
-          <div className="container mx-auto px-4 py-6">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
-              {city.population && (
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center shrink-0">
-                    <Users className="h-5 w-5 text-blue-600" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wide">Population</p>
-                    <p className="font-bold text-lg">{formatNumber(city.population)}</p>
-                  </div>
-                </div>
-              )}
-              {city.is_capital && (
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-yellow-500/10 flex items-center justify-center shrink-0">
-                    <Star className="h-5 w-5 text-yellow-600" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wide">Status</p>
-                    <p className="font-bold text-lg">Capital City</p>
-                  </div>
-                </div>
-              )}
-              {city.best_time_to_visit && (
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-green-500/10 flex items-center justify-center shrink-0">
-                    <Calendar className="h-5 w-5 text-green-600" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wide">Best Time</p>
-                    <p className="font-bold text-lg truncate max-w-[120px]">{city.best_time_to_visit.split(',')[0]}</p>
-                  </div>
-                </div>
-              )}
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center shrink-0">
-                  <MapPin className="h-5 w-5 text-purple-600" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground uppercase tracking-wide">Country</p>
-                  <p className="font-bold text-lg">{city.country?.name}</p>
+                <h2 className="m-0 text-[28px] font-extrabold tracking-[-0.8px]">Top attractions in {city.name}</h2>
+                <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-3">
+                  {city.attractions.map((a, i) => (
+                    <div key={i} className="flex items-center gap-3 rounded-[14px] border border-[#e1e8f3] bg-white px-[18px] py-[15px] text-[15px] font-semibold">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#eef3fc] text-sm font-bold text-[#1458ff]">{i + 1}</span>
+                      {a}
+                    </div>
+                  ))}
                 </div>
               </div>
-            </div>
+            )}
+
+            <GetYourGuideWidget cityId={city.id} countryId={city.country?.id} numberOfItems={6} />
+
+            {city.gallery_images && city.gallery_images.length > 0 && (
+              <div>
+                <h2 className="m-0 text-[28px] font-extrabold tracking-[-0.8px]">Photos</h2>
+                <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
+                  {city.gallery_images.slice(0, 6).map((img, index) => (
+                    <img key={index} src={img} alt={`${city.name} photo ${index + 1}`} loading="lazy" className="aspect-video w-full rounded-xl object-cover" />
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
-        </div>
 
-        {/* Main Content */}
-        <div className="container mx-auto px-4 py-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Left Column - Main Content */}
-            <div className="lg:col-span-2 space-y-8">
-              {/* About Section */}
-              {city.description && (
-                <section>
-                  <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-                    <span className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <MapPin className="h-4 w-4 text-primary" />
-                    </span>
-                    About {city.name}
-                  </h2>
-                  <p className="text-muted-foreground leading-relaxed text-lg">{city.description}</p>
-                </section>
-              )}
-
-              {/* Travel Essentials Cards */}
-              {(city.best_time_to_visit || city.safety_tips || city.getting_around) && (
-                <section>
-                  <h2 className="text-2xl font-bold mb-4">Travel Essentials</h2>
-                  <div className="grid grid-cols-1 gap-4">
-                    {city.best_time_to_visit && (
-                      <div className="group relative overflow-hidden rounded-xl border bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/20 dark:to-emerald-950/20 p-5 transition-all hover:shadow-lg hover:shadow-green-500/10">
-                        <div className="absolute top-0 right-0 w-32 h-32 bg-green-500/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-                        <div className="relative">
-                          <div className="flex items-center gap-3 mb-3">
-                            <div className="w-10 h-10 rounded-xl bg-green-500 flex items-center justify-center">
-                              <Calendar className="h-5 w-5 text-white" />
-                            </div>
-                            <h3 className="font-bold text-lg">Best Time to Visit</h3>
-                          </div>
-                          <p className="text-muted-foreground leading-relaxed">{city.best_time_to_visit}</p>
-                        </div>
-                      </div>
-                    )}
-                    {city.safety_tips && (
-                      <div className="group relative overflow-hidden rounded-xl border bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-950/20 dark:to-cyan-950/20 p-5 transition-all hover:shadow-lg hover:shadow-blue-500/10">
-                        <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-                        <div className="relative">
-                          <div className="flex items-center gap-3 mb-3">
-                            <div className="w-10 h-10 rounded-xl bg-blue-500 flex items-center justify-center">
-                              <Shield className="h-5 w-5 text-white" />
-                            </div>
-                            <h3 className="font-bold text-lg">Safety Tips</h3>
-                          </div>
-                          <p className="text-muted-foreground leading-relaxed">{city.safety_tips}</p>
-                        </div>
-                      </div>
-                    )}
-                    {city.getting_around && (
-                      <div className="group relative overflow-hidden rounded-xl border bg-gradient-to-br from-purple-50 to-violet-50 dark:from-purple-950/20 dark:to-violet-950/20 p-5 transition-all hover:shadow-lg hover:shadow-purple-500/10">
-                        <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-                        <div className="relative">
-                          <div className="flex items-center gap-3 mb-3">
-                            <div className="w-10 h-10 rounded-xl bg-purple-500 flex items-center justify-center">
-                              <Bus className="h-5 w-5 text-white" />
-                            </div>
-                            <h3 className="font-bold text-lg">Getting Around</h3>
-                          </div>
-                          <p className="text-muted-foreground leading-relaxed">{city.getting_around}</p>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </section>
-              )}
-
-              {/* Visa Recap Section */}
-              {city.country?.id && (
-                <VisaRecap
-                  countryId={city.country.id}
-                  countrySlug={city.country.slug}
-                  countryName={city.country.name}
-                />
-              )}
-
-              {/* Top Attractions */}
-              {city.attractions && city.attractions.length > 0 && (
-                <section>
-                  <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-                    <span className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                      <Star className="h-4 w-4 text-amber-500" />
-                    </span>
-                    Top Attractions in {city.name}
-                  </h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {city.attractions.map((attraction, index) => (
-                      <div 
-                        key={index} 
-                        className="group flex items-center gap-4 p-4 rounded-xl border bg-card hover:bg-accent/50 hover:border-primary/20 transition-all"
-                      >
-                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shrink-0 shadow-lg shadow-amber-500/20">
-                          <span className="text-white font-bold text-sm">{index + 1}</span>
-                        </div>
-                        <span className="font-medium group-hover:text-primary transition-colors">{attraction}</span>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              {/* GetYourGuide Widget - Only shows if configured in database */}
-              <GetYourGuideWidget 
-                cityId={city.id}
-                countryId={city.country?.id}
-                numberOfItems={6}
-              />
-              
-              {/* Affiliate Banners - In Content */}
-              <AffiliateBannerContainer position="in-content" />
-
-              {/* Gallery */}
-              {city.gallery_images && city.gallery_images.length > 0 && (
-                <section>
-                  <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-                    <span className="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center">
-                      📷
-                    </span>
-                    Photo Gallery
-                  </h2>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                    {city.gallery_images.slice(0, 6).map((img, index) => (
-                      <div 
-                        key={index}
-                        className="aspect-video rounded-xl overflow-hidden bg-muted group cursor-pointer"
-                      >
-                        <img 
-                          src={img} 
-                          alt={`${city.name} photo ${index + 1}`}
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )}
+          <aside className="min-w-0 flex-[1_1_300px] space-y-5 lg:max-w-[340px] lg:self-start">
+            <div className={cardCls}>
+              <div className={`${eyebrowCls} mb-2`}>{city.name.toUpperCase()} AT A GLANCE</div>
+              {facts.map((f) => (
+                <div key={f.label} className="flex justify-between gap-4 border-t border-[#e9eef6] py-2.5 text-[15px]">
+                  <span className="text-[#4a5a75]">{f.label}</span><b className="text-right">{f.value}</b>
+                </div>
+              ))}
+              <Link to={`/countries/${city.country?.slug}`} className="mt-4 inline-block rounded-xl border border-[#d6deec] bg-white px-4 py-3 text-[15px] font-bold">View the {countryName} guide</Link>
             </div>
-
-            {/* Right Column - Sidebar */}
-            <div className="space-y-6">
-              {/* Sidebar Affiliates */}
+            <div>
+              <span className="mb-1 block text-center text-[11px] font-bold tracking-[1px] text-[#8a98b0]">SPONSORED</span>
               <AffiliateBannerContainer position="sidebar-right" />
-
-              {/* Back to Country */}
-              <div className="rounded-xl border bg-gradient-to-br from-primary/5 to-primary/10 p-5">
-                <h4 className="font-bold mb-3 flex items-center gap-2">
-                  <span className="text-2xl">{city.country?.flag_emoji}</span>
-                  Explore {city.country?.name}
-                </h4>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Discover more cities, visa requirements, and travel tips for {city.country?.name}.
-                </p>
-                <Link to={`/countries/${city.country?.slug}`}>
-                  <Button variant="default" className="w-full">
-                    <ArrowLeft className="h-4 w-4 mr-2" />
-                    View Country Guide
-                  </Button>
-                </Link>
-              </div>
-
-              {/* Newsletter */}
-              <NewsletterSignup variant="sidebar" />
             </div>
-          </div>
+            <NewsletterSignup variant="sidebar" />
+          </aside>
         </div>
-      </main>
-      
-      {/* Affiliate Disclosure - Footer */}
-      <div className="container mx-auto px-4 pb-4">
+      </section>
+
+      <div className="mx-auto max-w-[1200px] px-5 py-6 md:px-6">
         <AffiliateDisclosure />
       </div>
-      
+
       <Footer />
     </div>
   );

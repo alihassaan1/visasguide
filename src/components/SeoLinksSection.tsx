@@ -35,7 +35,7 @@ const SeoLinksSection = () => {
     { label: "Schengen Visa Guide", url: "/schengen-visa-guide" },
     { label: "Passport Power Ranking", url: "/passport-index" },
     { label: "Visa Processing Times", url: "/processing-times" },
-    { label: "Search Visa Requirements", url: "/requirements" },
+    { label: "Visa Checker", url: "/visa-search" },
     { label: "All Countries", url: "/countries" },
   ];
 

@@ -24,6 +24,7 @@ export type Database = {
           metadata: Json | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -63,6 +64,7 @@ export type Database = {
           table_name: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_role?: string | null
@@ -111,6 +113,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -144,6 +147,7 @@ export type Database = {
           slug: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -186,6 +190,7 @@ export type Database = {
           widget_url: string
           widget_variant: string | null
         }
+        ComputedFields: never
         Insert: {
           affiliate_program: string
           city_id?: string | null
@@ -246,6 +251,7 @@ export type Database = {
           tokens_used: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           content: string
@@ -298,6 +304,7 @@ export type Database = {
           visitor_ip: string | null
           visitor_location: Json | null
         }
+        ComputedFields: never
         Insert: {
           banner_id?: string | null
           browser_name?: string | null
@@ -383,6 +390,7 @@ export type Database = {
           task_type: string | null
           tokens_used: number | null
         }
+        ComputedFields: never
         Insert: {
           api_provider: string
           created_at?: string
@@ -434,6 +442,7 @@ export type Database = {
           social_links: Json | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           articles_count?: number | null
           avatar_url?: string | null
@@ -488,6 +497,7 @@ export type Database = {
           updated_at: string
           view_count: number | null
         }
+        ComputedFields: never
         Insert: {
           attractions?: string[] | null
           best_time_to_visit?: string | null
@@ -561,6 +571,7 @@ export type Database = {
           social_post_ids: string[] | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           content_page_id?: string | null
           content_type: string
@@ -634,6 +645,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean
           author_id?: string | null
@@ -714,6 +726,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -786,6 +799,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -858,6 +872,80 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_andorra_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -930,6 +1018,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -1002,6 +1091,299 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_armenia_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_azerbaijan_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_bangladesh_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_barbados_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -1074,6 +1456,257 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_belize_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_boiler_20261127: {
+        Row: {
+          content: string | null
+          id: string | null
+          meta_description: string | null
+          meta_title: string | null
+          slug: string | null
+          title: string | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          content?: string | null
+          id?: string | null
+          meta_description?: string | null
+          meta_title?: string | null
+          slug?: string | null
+          title?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          content?: string | null
+          id?: string | null
+          meta_description?: string | null
+          meta_title?: string | null
+          slug?: string | null
+          title?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_bosnia_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_brazil_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -1146,6 +1779,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -1218,6 +1852,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -1290,6 +1925,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -1362,6 +1998,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -1434,6 +2071,226 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_chile_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_china_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_china2_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -1506,6 +2363,153 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_costarica_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_cuba_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -1578,6 +2582,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -1650,6 +2655,80 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_domrep_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -1722,6 +2801,80 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_egypt_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -1794,6 +2947,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -1866,6 +3020,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -1938,6 +3093,226 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_ethiopia_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_euuk_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_fiji_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -2010,6 +3385,153 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_gambia_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_georgia_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -2082,6 +3604,226 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_grenada_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_guatemala_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_guides_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -2154,6 +3896,153 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_haiti_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_honduras_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -2226,6 +4115,226 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_india_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_iran_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_iraq_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -2298,6 +4407,153 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_israel_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_jamaica_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -2370,6 +4626,518 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_jordan_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_kazakhstan_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_kiribati_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_kosovo_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_kuwait_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_kyrgyzstan_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_laos_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -2442,6 +5210,153 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_lebanon_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_lesotho_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -2514,6 +5429,80 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_libya_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -2586,6 +5575,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -2658,6 +5648,80 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_malaysia_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -2730,6 +5794,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -2778,6 +5843,250 @@ export type Database = {
         }
         Relationships: []
       }
+      content_pages_backup_marshallislands_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_mauritania_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_mauritius_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_meta_20261127: {
+        Row: {
+          id: string | null
+          meta_description: string | null
+          meta_title: string | null
+          slug: string | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string | null
+          meta_description?: string | null
+          meta_title?: string | null
+          slug?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          id?: string | null
+          meta_description?: string | null
+          meta_title?: string | null
+          slug?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       content_pages_backup_mexico_20261117: {
         Row: {
           ai_generated: boolean | null
@@ -2802,6 +6111,80 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_moldova_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -2874,6 +6257,80 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_mongolia_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -2946,6 +6403,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -3018,6 +6476,80 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_myanmar_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -3090,6 +6622,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -3162,6 +6695,80 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_nepal_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -3234,6 +6841,80 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_nicaragua_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -3306,6 +6987,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -3378,6 +7060,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -3450,6 +7133,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -3522,6 +7206,518 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_oldpairs_eta_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_oldpairs_rest_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_other24_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_pakistan_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_palau_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_palestine_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_panama_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -3594,6 +7790,153 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_peru_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_philippines_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -3666,6 +8009,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -3738,6 +8082,299 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_russia_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_saintlucia_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_sanmarino_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_sanmarino2_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -3810,6 +8447,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -3882,6 +8520,80 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_senegal_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -3954,6 +8666,226 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_solomonislands_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_southafrica_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_srilanka_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -4026,6 +8958,153 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_suriname_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_svg_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -4098,6 +9177,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -4170,6 +9250,80 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_syria_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -4242,6 +9396,80 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_thailand_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -4314,6 +9542,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -4386,6 +9615,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -4458,6 +9688,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -4530,6 +9761,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -4602,6 +9834,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -4674,6 +9907,80 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_ukraine_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -4746,6 +10053,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -4818,6 +10126,299 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_us_china_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_uzbekistan_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_vanuatu_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_vatican_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -4890,6 +10491,80 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
+        Insert: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Update: {
+          ai_generated?: boolean | null
+          author_id?: string | null
+          content?: string | null
+          created_at?: string | null
+          excerpt?: string | null
+          featured_at?: string | null
+          featured_image_url?: string | null
+          id?: string | null
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          keywords?: string[] | null
+          meta_description?: string | null
+          meta_title?: string | null
+          scheduled_at?: string | null
+          seo_index?: boolean | null
+          slug?: string | null
+          status?: string | null
+          title?: string | null
+          updated_at?: string | null
+          view_count?: number | null
+          writer_id?: string | null
+        }
+        Relationships: []
+      }
+      content_pages_backup_visafree1_20261127: {
+        Row: {
+          ai_generated: boolean | null
+          author_id: string | null
+          content: string | null
+          created_at: string | null
+          excerpt: string | null
+          featured_at: string | null
+          featured_image_url: string | null
+          id: string | null
+          is_featured: boolean | null
+          is_published: boolean | null
+          keywords: string[] | null
+          meta_description: string | null
+          meta_title: string | null
+          scheduled_at: string | null
+          seo_index: boolean | null
+          slug: string | null
+          status: string | null
+          title: string | null
+          updated_at: string | null
+          view_count: number | null
+          writer_id: string | null
+        }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -4962,6 +10637,7 @@ export type Database = {
           view_count: number | null
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean | null
           author_id?: string | null
@@ -5041,6 +10717,7 @@ export type Database = {
           visa_required_destinations: number | null
           voa_destinations: number | null
         }
+        ComputedFields: never
         Insert: {
           annual_tourists?: number | null
           capital?: string | null
@@ -5111,6 +10788,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -5136,6 +10814,7 @@ export type Database = {
           metadata: Json | null
           role: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
@@ -5173,6 +10852,7 @@ export type Database = {
           sent_count: number | null
           subject: string
         }
+        ComputedFields: never
         Insert: {
           clicked_count?: number | null
           content?: string | null
@@ -5205,6 +10885,7 @@ export type Database = {
           subscriber_email: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           campaign_id?: string | null
           clicked_at?: string | null
@@ -5242,6 +10923,7 @@ export type Database = {
           subscriber_email: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           campaign_id?: string | null
           id?: string
@@ -5287,6 +10969,7 @@ export type Database = {
           updated_at: string
           who_qualifies: string | null
         }
+        ComputedFields: never
         Insert: {
           country_name: string
           country_slug: string
@@ -5337,6 +11020,7 @@ export type Database = {
           reverted_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           applied_at?: string
           change_description?: string | null
@@ -5385,6 +11069,7 @@ export type Database = {
           query: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           avg_position?: number | null
           clicks?: number | null
@@ -5428,6 +11113,7 @@ export type Database = {
           status: string
           sync_type: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           error_message?: string | null
@@ -5469,6 +11155,7 @@ export type Database = {
           user_canonical: string | null
           verdict: string | null
         }
+        ComputedFields: never
         Insert: {
           coverage_state?: string | null
           created_at?: string
@@ -5526,6 +11213,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           country_id?: string | null
@@ -5587,6 +11275,7 @@ export type Database = {
           utm_medium: string | null
           utm_source: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           clicked_at?: string
@@ -5652,6 +11341,7 @@ export type Database = {
           updated_at: string
           writer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean
           author?: string | null
@@ -5731,6 +11421,7 @@ export type Database = {
           name: string
           subscribed_at: string
         }
+        ComputedFields: never
         Insert: {
           country_of_interest?: string | null
           created_at?: string
@@ -5764,6 +11455,7 @@ export type Database = {
           token_expires_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           access_token_encrypted?: string | null
           account_id?: string | null
@@ -5802,6 +11494,7 @@ export type Database = {
           scanned: number
           trigger: string | null
         }
+        ComputedFields: never
         Insert: {
           details?: Json | null
           detected?: number
@@ -5836,6 +11529,7 @@ export type Database = {
           source: string | null
           visa_type: string
         }
+        ComputedFields: never
         Insert: {
           country_id: string
           embassy_location?: string | null
@@ -5893,6 +11587,7 @@ export type Database = {
           source_name: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -5981,6 +11676,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           articles_fetched?: number | null
           auto_publish?: boolean | null
@@ -6022,6 +11718,7 @@ export type Database = {
           search_count: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           country_id?: string | null
           created_at?: string
@@ -6063,6 +11760,7 @@ export type Database = {
           resolved_at: string | null
           severity: string
         }
+        ComputedFields: never
         Insert: {
           alert_type: string
           created_at?: string | null
@@ -6107,6 +11805,7 @@ export type Database = {
           target_url: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           affiliate_program?: string | null
           click_count?: number
@@ -6164,21 +11863,22 @@ export type Database = {
           created_at: string
           id: string
           setting_key: string
-          setting_value: Json
+          setting_value: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           setting_key: string
-          setting_value: Json
+          setting_value: NonNullable<Json>
           updated_at?: string
         }
         Update: {
           created_at?: string
           id?: string
           setting_key?: string
-          setting_value?: Json
+          setting_value?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -6210,6 +11910,7 @@ export type Database = {
           tracked_url: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           caption: string
           content_page_id?: string | null
@@ -6293,6 +11994,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -6333,6 +12035,7 @@ export type Database = {
           verified_at: string | null
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           affected_country_ids?: string[] | null
           announcement_date?: string
@@ -6420,6 +12123,7 @@ export type Database = {
           requirements: string[] | null
           to_country_id: string
         }
+        ComputedFields: never
         Insert: {
           fee_usd?: number | null
           from_country_id: string
@@ -6461,11 +12165,137 @@ export type Database = {
           },
         ]
       }
+      visa_requirements_backup_china2_20261127: {
+        Row: {
+          fee_usd: number | null
+          from_country_id: string | null
+          id: string | null
+          last_updated: string | null
+          max_stay_days: number | null
+          notes: string | null
+          processing_time_days: number | null
+          requirement_type: string | null
+          requirements: string[] | null
+          to_country_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          fee_usd?: number | null
+          from_country_id?: string | null
+          id?: string | null
+          last_updated?: string | null
+          max_stay_days?: number | null
+          notes?: string | null
+          processing_time_days?: number | null
+          requirement_type?: string | null
+          requirements?: string[] | null
+          to_country_id?: string | null
+        }
+        Update: {
+          fee_usd?: number | null
+          from_country_id?: string | null
+          id?: string | null
+          last_updated?: string | null
+          max_stay_days?: number | null
+          notes?: string | null
+          processing_time_days?: number | null
+          requirement_type?: string | null
+          requirements?: string[] | null
+          to_country_id?: string | null
+        }
+        Relationships: []
+      }
+      visa_requirements_backup_stay_20261127: {
+        Row: {
+          id: string | null
+          last_updated: string | null
+          max_stay_days: number | null
+          requirement_type: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string | null
+          last_updated?: string | null
+          max_stay_days?: number | null
+          requirement_type?: string | null
+        }
+        Update: {
+          id?: string | null
+          last_updated?: string | null
+          max_stay_days?: number | null
+          requirement_type?: string | null
+        }
+        Relationships: []
+      }
+      visa_requirements_backup_us_china_20261127: {
+        Row: {
+          fee_usd: number | null
+          from_country_id: string | null
+          id: string | null
+          last_updated: string | null
+          max_stay_days: number | null
+          notes: string | null
+          processing_time_days: number | null
+          requirement_type: string | null
+          requirements: string[] | null
+          to_country_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          fee_usd?: number | null
+          from_country_id?: string | null
+          id?: string | null
+          last_updated?: string | null
+          max_stay_days?: number | null
+          notes?: string | null
+          processing_time_days?: number | null
+          requirement_type?: string | null
+          requirements?: string[] | null
+          to_country_id?: string | null
+        }
+        Update: {
+          fee_usd?: number | null
+          from_country_id?: string | null
+          id?: string | null
+          last_updated?: string | null
+          max_stay_days?: number | null
+          notes?: string | null
+          processing_time_days?: number | null
+          requirement_type?: string | null
+          requirements?: string[] | null
+          to_country_id?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      gen_visa_page: {
+        Args: {
+          cap: string
+          cur: string
+          d: string
+          o: string
+          reg: string
+          stay: number
+          t: string
+        }
+        Returns: string
+      }
+      gen_visa_page2: {
+        Args: {
+          cap: string
+          cur: string
+          d: string
+          o: string
+          reg: string
+          stay: number
+          t: string
+        }
+        Returns: string
+      }
       get_analytics_distribution: {
         Args: { p_end: string; p_field: string; p_start: string }
         Returns: Json
@@ -6478,7 +12308,7 @@ export type Database = {
         Args: { p_end: string; p_start: string }
         Returns: Json
       }
-      get_content_stats: { Args: never; Returns: Json }
+      get_content_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       get_traffic_trend:
         | {
             Args: { p_end: string; p_granularity?: string; p_start: string }
@@ -6537,7 +12367,7 @@ export type Database = {
         Args: { value: string }
         Returns: string
       }
-      show_limit: { Args: never; Returns: number }
+      show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
     }
     Enums: {

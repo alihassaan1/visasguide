@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { Resend } from "npm:resend@2.0.0";
 import { escapeHtml } from "../_shared/adminAuth.ts";
+import { emailShell, heading, paragraph, stack, card, MUTED, FONT } from "../_shared/emailLayout.ts";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
@@ -84,21 +85,17 @@ const handler = async (req: Request): Promise<Response> => {
       from: "Visas Guide <info@visas.guide>",
       to: [email],
       subject: "We received your message - Visas.Guide",
-      html: `
-        <h1>Thank you for contacting us, ${safeName}!</h1>
-        <p>We have received your message and will get back to you as soon as possible, typically within 24-48 hours.</p>
-        <hr />
-        <h3>Your Message:</h3>
-        <p><strong>Subject:</strong> ${safeSubject}</p>
-        <p>${safeMessage}</p>
-        <hr />
-        <p>Best regards,<br>The Visas.Guide Team</p>
-        <p style="color: #666; font-size: 12px;">
-          5900 Balcones Drive, STE 100<br>
-          Austin, TX 78731<br>
-          Phone: +1 737 232 4666
-        </p>
-      `,
+      html: emailShell({
+        label: "Message received",
+        preheader: "We received your message and will reply within 24 to 48 hours.",
+        reason: "You are receiving this because you contacted Visas.Guide.",
+        body: stack([
+          heading(`Thank you, ${safeName}`, 26),
+          paragraph("We have received your message and will get back to you as soon as possible, typically within 24 to 48 hours."),
+          card(`<div style="font-family:${FONT};font-size:13px;font-weight:700;color:${MUTED};">Subject</div><div style="font-family:${FONT};font-size:15px;margin:2px 0 12px;">${safeSubject}</div><div style="font-family:${FONT};font-size:13px;font-weight:700;color:${MUTED};">Your message</div><div style="font-family:${FONT};font-size:15px;line-height:1.6;margin-top:2px;">${safeMessage}</div>`),
+          paragraph("Best regards, the Visas.Guide team"),
+        ]),
+      }),
     });
 
     console.log("Confirmation email sent:", confirmationEmail);

@@ -2,6 +2,8 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { Resend } from "npm:resend@2.0.0";
 import { requireAdmin } from "../_shared/adminAuth.ts";
+import { emailShell, facebookCard, firstName, unsubscribeUrlFor } from "../_shared/emailLayout.ts";
+import { loadFacebook } from "../_shared/emailSettings.ts";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
@@ -83,6 +85,8 @@ const handler = async (req: Request): Promise<Response> => {
       );
     };
 
+    const fb = await loadFacebook();
+
     // Send emails in batches to avoid rate limits
     const batchSize = 50;
     const results = [];
@@ -92,7 +96,7 @@ const handler = async (req: Request): Promise<Response> => {
       
       const batchPromises = batch.map(async (subscriber) => {
         try {
-          let personalizedContent = content.replace(/\{name\}/g, subscriber.name);
+          let personalizedContent = content.replace(/\{name\}/g, firstName(subscriber.name));
           personalizedContent = addUtmToLinks(personalizedContent, campaignId);
           
           // Build tracking pixel URL
@@ -102,44 +106,15 @@ const handler = async (req: Request): Promise<Response> => {
             from: `${from_name} <info@visas.guide>`,
             to: [subscriber.email],
             subject: subject,
-            html: `
-              <!DOCTYPE html>
-              <html>
-                <head>
-                  <meta charset="utf-8">
-                  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                  <style>
-                    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; line-height: 1.6; color: #333; }
-                    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-                    .header { background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); color: white; padding: 30px; border-radius: 12px 12px 0 0; text-align: center; }
-                    .content { background: #ffffff; padding: 30px; border: 1px solid #e5e7eb; border-top: none; }
-                    .footer { text-align: center; padding: 20px; color: #6b7280; font-size: 14px; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 12px 12px; }
-                    a { color: #1e40af; }
-                  </style>
-                </head>
-                <body>
-                  <div class="container">
-                    <div class="header">
-                      <h1 style="margin: 0; font-size: 24px;">Visas.Guide</h1>
-                    </div>
-                    <div class="content">
-                      ${personalizedContent}
-                    </div>
-                    <div class="footer">
-                      <p>You're receiving this because you subscribed to Visas.Guide newsletter.</p>
-                      <p>
-                        <a href="https://visas.guide?utm_source=newsletter&utm_medium=email&utm_campaign=${campaignId}">Visit Website</a> | 
-                        <a href="https://visas.guide/contact?utm_source=newsletter&utm_medium=email&utm_campaign=${campaignId}">Contact Us</a> | 
-                        <a href="https://visas.guide/privacy-policy?utm_source=newsletter&utm_medium=email&utm_campaign=${campaignId}">Privacy Policy</a>
-                      </p>
-                      <p style="margin-top: 20px;">© 2026 Visas.Guide. All rights reserved.</p>
-                    </div>
-                  </div>
-                  <!-- Tracking Pixel -->
-                  <img src="${trackingPixelUrl}" width="1" height="1" alt="" style="display:none;" />
-                </body>
-              </html>
-            `,
+            html: emailShell({
+              label: "Newsletter",
+              preheader: subject,
+              body: `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.65;color:#0f1f3d;">${personalizedContent}</div><div style="height:26px"></div>${facebookCard(fb.url, fb.followers)}`,
+              unsubscribeUrl: unsubscribeUrlFor(subscriber.email),
+              reason: "You are receiving this because you subscribed to the Visas.Guide newsletter.",
+              trailer: `<img src="${trackingPixelUrl}" width="1" height="1" alt="" style="display:none;" />`,
+            }),
+            headers: { "List-Unsubscribe": `<${unsubscribeUrlFor(subscriber.email)}>` },
           });
           
           return { email: subscriber.email, status: 'sent', id: emailResponse.id };

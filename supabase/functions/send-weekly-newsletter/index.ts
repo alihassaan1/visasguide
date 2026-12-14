@@ -28,9 +28,14 @@ const change = (title: string, summary: string | null, href: string) =>
 const handler = async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
-  // Auth: shared cron secret, otherwise an authenticated admin.
-  const secret = Deno.env.get("NEWSLETTER_CRON_SECRET");
-  const viaCron = !!secret && req.headers.get("x-cron-secret") === secret;
+  // Auth: shared cron secret stored in a locked table (service role only), otherwise an authenticated admin.
+  const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const provided = req.headers.get("x-cron-secret");
+  let viaCron = false;
+  if (provided) {
+    const { data: row } = await sb.from("newsletter_cron_secret").select("secret").limit(1).maybeSingle();
+    viaCron = !!row?.secret && row.secret === provided;
+  }
   if (!viaCron) {
     const unauth = await requireAdmin(req, corsHeaders);
     if (unauth) return unauth;
@@ -42,7 +47,6 @@ const handler = async (req: Request): Promise<Response> => {
     const force = !!opts?.force;
     if (testTo && !EMAIL_RE.test(testTo)) return json({ error: "Invalid test_to" }, 400);
 
-    const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
     const now = new Date();
     const since14 = new Date(now.getTime() - 14 * DAY).toISOString();
 

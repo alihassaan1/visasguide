@@ -37,7 +37,7 @@ const About = () => {
         title="About Visas.Guide — Trusted Visa Information"
         description={`Learn about visas.guide and our team helping travelers navigate visa requirements for ${allCountries?.length || "all"} countries worldwide.`}
         canonical="https://visas.guide/about"
-        keywords={["about visas guide", "visa information team", "travel experts", "visa specialists"]}
+        keywords={["about visas guide", "visa information", "travel visa guides"]}
       />
       
       <DarkHeaderBand eyebrow="ABOUT" title="About visas.guide" lede="Your trusted companion for navigating visa requirements and travel documentation worldwide." crumbs={[{label:"About"}]} />
@@ -71,7 +71,7 @@ const About = () => {
                     <Shield className="h-12 w-12 text-primary mx-auto mb-4" />
                     <h3 className="text-xl font-semibold mb-2">Verified Information</h3>
                     <p className="text-muted-foreground">
-                      Our content is researched and verified by immigration experts to ensure accuracy and reliability.
+                      Our guides are built from official government and embassy sources, and we point you to the official source so you can confirm before you travel.
                     </p>
                   </CardContent>
                 </Card>
@@ -79,9 +79,9 @@ const About = () => {
                 <Card className="text-center p-6">
                   <CardContent className="pt-4">
                     <Users className="h-12 w-12 text-primary mx-auto mb-4" />
-                    <h3 className="text-xl font-semibold mb-2">Expert Team</h3>
+                    <h3 className="text-xl font-semibold mb-2">Independent Publisher</h3>
                     <p className="text-muted-foreground">
-                      Our team includes former consular officers, immigration lawyers, and seasoned travel writers.
+                      Visas.Guide is published by iMake LLC. We are an independent travel information site, not a government agency or a law firm.
                     </p>
                   </CardContent>
                 </Card>
@@ -93,7 +93,7 @@ const About = () => {
         {/* Stats Section */}
         <section className="py-12 bg-white">
           <div className="container mx-auto px-4">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
               <div>
                 <p className="text-4xl font-bold text-primary">{allCountries?.length || "All"}</p>
                 <p className="text-muted-foreground">Countries Covered</p>
@@ -103,12 +103,8 @@ const About = () => {
                 <p className="text-muted-foreground">Visa Guides</p>
               </div>
               <div>
-                <p className="text-4xl font-bold text-primary">24/7</p>
-                <p className="text-muted-foreground">Updated Information</p>
-              </div>
-              <div>
-                <p className="text-4xl font-bold text-primary">1M+</p>
-                <p className="text-muted-foreground">Travelers Helped</p>
+                <p className="text-4xl font-bold text-primary">Free</p>
+                <p className="text-muted-foreground">To Use, No Sign-up</p>
               </div>
             </div>
           </div>
@@ -260,7 +256,7 @@ const About = () => {
                   </div>
                   <h3 className="font-semibold mb-2">Review</h3>
                   <p className="text-sm text-muted-foreground">
-                    Immigration experts verify accuracy and completeness.
+                    Each guide links to the official source so you can check the rules yourself.
                   </p>
                 </div>
                 <div className="text-center">
